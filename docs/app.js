@@ -84,8 +84,8 @@ if (typeof document !== "undefined") {
 
   /* ---------- Tab ---------- */
   var headSubs = {
-    musik: "Sedang diputar 🎵", sholat: "Jadwal hari ini 🕌",
-    timer: "Sesi fokus ⏱", shelf: "File & clipboard 🗂"
+    musik: "Sedang diputar", sholat: "Jadwal hari ini",
+    timer: "Sesi fokus", shelf: "File & clipboard"
   };
   var currentTab = "musik";
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
@@ -223,7 +223,7 @@ if (typeof document !== "undefined") {
   setInterval(function () {
     if (!timerOn) return;
     timerLeft -= 1;
-    if (timerLeft <= 0) { timerLeft = 0; timerOn = false; $("timerLabel").textContent = "Selesai! Kerja bagus 🎉"; }
+    if (timerLeft <= 0) { timerLeft = 0; timerOn = false; $("timerLabel").textContent = "Selesai! Kerja bagus"; }
     renderTimer();
   }, 1000);
   renderTimer();
@@ -285,7 +285,7 @@ if (typeof document !== "undefined") {
       entries.forEach(function (en) {
         if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0, rootMargin: "0px 0px -40px 0px" });
     revealEls.forEach(function (el) { io.observe(el); });
   }
 }

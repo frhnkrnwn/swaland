@@ -26,7 +26,7 @@
 <header class="nav">
   <a class="brand" href="#" aria-label="Swaland, kembali ke atas">
     <span class="logo-tile"><img src="assets/logo-mark.svg" alt="" width="34" height="28"></span>
-    <span>Swa<em>land</em></span>
+    <span class="brand-name">Swa<em>land</em></span>
   </a>
   <nav aria-label="Navigasi utama">
     <a href="#fitur">Fitur</a>
@@ -34,8 +34,8 @@
     <a href="#unduh">Unduh</a>
     <a href="#faq">FAQ</a>
   </nav>
-  <a class="btn-star" href="https://github.com/frhnkrnwn/swaland" target="_blank" rel="noopener" aria-label="Beri bintang Swaland di GitHub"><span aria-hidden="true">★</span> Beri bintang</a>
-  <a class="btn btn-small" href="#unduh">⬇ Unduh</a>
+  <a class="btn-star" href="https://github.com/frhnkrnwn/swaland" target="_blank" rel="noopener" aria-label="Beri bintang Swaland di GitHub"><span aria-hidden="true">★</span><span class="star-text"> Beri bintang</span></a>
+  <a class="btn btn-small" href="#unduh">↓ Unduh</a>
 </header>
 </div>
 
@@ -43,12 +43,11 @@
 <!-- ============ HERO ============ -->
 <section class="hero">
   <div class="glow" aria-hidden="true"></div>
-  <span class="logo-tile logo-tile-hero"><img src="assets/logo-mark.svg" alt="Logo Swaland" width="76" height="63"></span>
-  <p class="badge"><span class="dot" aria-hidden="true"></span>Baru · Swaland 1.0 untuk Windows 10/11</p>
-  <h1>Bagian atas layarmu,<br>sekarang <span class="accent">kerja buat kamu.</span></h1>
-  <p class="sub">Satu kapsul hitam beraksen oranye yang hidup di tengah atas layar: musik dengan lirik sinkron, jadwal sholat offline, kalender, cuaca, timer fokus, shelf file, clipboard, sampai status CPU — tanpa membuka jendela baru, tanpa akun, tanpa iklan. <strong>Semua fitur gratis. Tanpa Pro, tanpa langganan.</strong></p>
+  <p class="badge"><span class="dot" aria-hidden="true"></span>Swaland 1.0.1 beta · Windows 10/11 · Gratis</p>
+  <h1>Bagian atas layarmu, sekarang <span class="accent">kerja buat kamu.</span></h1>
+  <p class="sub">Satu kapsul kecil di tengah atas layar: musik + lirik sinkron, jadwal sholat offline, timer fokus, shelf file, dan status PC — tanpa jendela baru, tanpa akun. <strong>Semua fitur gratis, tanpa Pro.</strong></p>
   <div class="cta">
-    <a class="btn btn-big" href="#unduh">⬇ Unduh untuk Windows</a>
+    <a class="btn btn-big" href="#unduh">↓ Unduh untuk Windows</a>
     <a class="btn btn-ghost btn-big" href="#fitur">Lihat fitur</a>
   </div>
   <ul class="stats" aria-label="Ringkasan Swaland">
@@ -78,10 +77,10 @@
 
           <div class="island-body" id="islandBody">
             <div class="tabs" role="tablist" aria-label="Tab demo Swaland">
-              <button role="tab" id="tab-musik" aria-controls="panel-musik" aria-selected="true" data-tab="musik">🎵 Musik</button>
-              <button role="tab" id="tab-sholat" aria-controls="panel-sholat" aria-selected="false" tabindex="-1" data-tab="sholat">🕌 Sholat</button>
-              <button role="tab" id="tab-timer" aria-controls="panel-timer" aria-selected="false" tabindex="-1" data-tab="timer">⏱ Timer</button>
-              <button role="tab" id="tab-shelf" aria-controls="panel-shelf" aria-selected="false" tabindex="-1" data-tab="shelf">🗂 Shelf</button>
+              <button role="tab" id="tab-musik" aria-controls="panel-musik" aria-selected="true" data-tab="musik">Musik</button>
+              <button role="tab" id="tab-sholat" aria-controls="panel-sholat" aria-selected="false" tabindex="-1" data-tab="sholat">Sholat</button>
+              <button role="tab" id="tab-timer" aria-controls="panel-timer" aria-selected="false" tabindex="-1" data-tab="timer">Timer</button>
+              <button role="tab" id="tab-shelf" aria-controls="panel-shelf" aria-selected="false" tabindex="-1" data-tab="shelf">Shelf</button>
             </div>
 
             <section class="panel" id="panel-musik" role="tabpanel" aria-labelledby="tab-musik">
@@ -155,9 +154,9 @@
 
             <section class="panel" id="panel-shelf" role="tabpanel" aria-labelledby="tab-shelf" hidden>
               <ul class="shelf" id="shelfList">
-                <li><span aria-hidden="true">📄</span>laporan-akhir.pdf</li>
-                <li><span aria-hidden="true">🖼</span>tangkapan-layar.png</li>
-                <li><span aria-hidden="true">📦</span>arsip-proyek.zip</li>
+                <li><span class="file-ico" aria-hidden="true">PDF</span>laporan-akhir.pdf</li>
+                <li><span class="file-ico" aria-hidden="true">PNG</span>tangkapan-layar.png</li>
+                <li><span class="file-ico" aria-hidden="true">ZIP</span>arsip-proyek.zip</li>
               </ul>
               <div class="clip">
                 <small>Clipboard terakhir</small>
@@ -188,12 +187,12 @@
         </div>
         <div class="status-pill" aria-label="Status contoh">
           <span id="dockClock">--:--</span><span aria-hidden="true">·</span>
-          <span>🔋 86%</span><span aria-hidden="true">·</span>
-          <span>Wi-Fi ▂▄▆</span>
+          <span>Baterai 86%</span><span aria-hidden="true">·</span>
+          <span>Wi-Fi kuat</span>
         </div>
       </div>
     </div>
-    <p class="demo-note">☝ Ini demo hidup, bukan gambar. Klik tab-nya, putar musiknya, geser skalanya.</p>
+    <p class="demo-note">Ini demo hidup, bukan gambar. Klik tab-nya, putar musiknya, geser skalanya.</p>
   </div>
 </section>
 
@@ -205,7 +204,7 @@
   <p class="badge-legend"><span class="fbadge">1.0</span> inti rilis pertama &nbsp;·&nbsp; <span class="fbadge soon">Segera</span> menyusul di pembaruan berikutnya — kami tandai jujur, bukan dijanjikan diam-diam.</p>
   <div class="groups">
     <article class="group">
-      <h3>🎵 Musik &amp; lirik</h3>
+      <h3>Musik &amp; lirik</h3>
       <ul>
         <li class="star"><strong>Lirik sinkron LRCLIB</strong> — baris lirik berjalan mengikuti lagu <span class="fbadge">1.0</span></li>
         <li>Kontrol putar/jeda, lagu berikut &amp; sebelumnya</li>
@@ -213,7 +212,7 @@
       </ul>
     </article>
     <article class="group">
-      <h3>🕌 Ibadah</h3>
+      <h3>Ibadah</h3>
       <ul>
         <li class="star"><strong>Jadwal sholat offline</strong> kriteria Kemenag, dihitung di perangkat <span class="fbadge">1.0</span></li>
         <li>Pengingat adzan + hitung mundur waktu berikutnya</li>
@@ -222,7 +221,7 @@
       </ul>
     </article>
     <article class="group">
-      <h3>⏱ Waktu &amp; rencana</h3>
+      <h3>Waktu &amp; rencana</h3>
       <ul>
         <li>Timer, Pomodoro, dan stopwatch <span class="fbadge">1.0</span></li>
         <li>Kalender + daftar to-do harian</li>
@@ -230,7 +229,7 @@
       </ul>
     </article>
     <article class="group">
-      <h3>🌦 Hari ini &amp; widget</h3>
+      <h3>Hari ini &amp; widget</h3>
       <ul>
         <li>Cuaca hari ini + peluang hujan <span class="fbadge">1.0</span></li>
         <li>Jam dunia (world clock) <span class="fbadge">1.0</span></li>
@@ -238,7 +237,7 @@
       </ul>
     </article>
     <article class="group">
-      <h3>🗂 File, tangkapan &amp; clipboard</h3>
+      <h3>File, tangkapan &amp; clipboard</h3>
       <ul>
         <li>Shelf file — parkir file sebentar, ambil lagi nanti <span class="fbadge">1.0</span></li>
         <li>Screenshot cepat dari kapsul</li>
@@ -248,7 +247,7 @@
       </ul>
     </article>
     <article class="group">
-      <h3>🔔 Status &amp; dock</h3>
+      <h3>Status &amp; dock</h3>
       <ul>
         <li>Status CPU, RAM, dan baterai sekilas <span class="fbadge">1.0</span></li>
         <li>Dock opsional dengan ikon membesar saat diarahkan</li>
@@ -257,7 +256,7 @@
       </ul>
     </article>
     <article class="group">
-      <h3>🤖 Swa, tema &amp; bahasa</h3>
+      <h3>Swa, tema &amp; bahasa</h3>
       <ul>
         <li>Swa, robot maskot yang menemani harimu <span class="fbadge">1.0</span></li>
         <li>Pilihan tema, oranye Swaland jadi bawaan</li>
@@ -266,7 +265,7 @@
       </ul>
     </article>
     <article class="group highlight">
-      <h3>⚡ Ringan di semua PC</h3>
+      <h3>Ringan di semua PC</h3>
       <ul>
         <li class="star"><strong>Mode Game</strong> — layar penuh? Swaland minggir sendiri <span class="fbadge">1.0</span></li>
         <li class="star"><strong>Mode Hemat</strong> — polling adaptif, animasi dikurangi</li>
@@ -275,7 +274,7 @@
       </ul>
     </article>
     <article class="group">
-      <h3>✨ Pintar, menyusul</h3>
+      <h3>Pintar, menyusul</h3>
       <ul>
         <li><strong>Ask Swa</strong> — tanya AI dari kapsul, memakai API key milikmu sendiri <span class="fbadge">1.0</span></li>
         <li>Terjemahan teks cepat ID ⇄ EN (translate) <span class="fbadge">1.0</span></li>
@@ -372,7 +371,7 @@
         <li>Cara termudah untuk kebanyakan pengguna</li>
         <li>Ukuran paket: lihat paket rilis</li>
       </ul>
-      <a class="btn btn-big btn-dark" href="https://github.com/frhnkrnwn/swaland/releases/latest/download/Swaland-Setup-1.0.0.exe">⬇ Unduh Installer</a>
+      <a class="btn btn-big btn-dark" href="https://github.com/frhnkrnwn/swaland/releases/download/v1.0.1-beta.2/Swaland-Setup-1.0.1.exe">↓ Unduh Installer</a>
       <p class="hint-dark">Muncul peringatan SmartScreen? Klik <strong>More info</strong>, lalu <strong>Run anyway</strong> — wajar untuk aplikasi baru dari pengembang independen.</p>
     </article>
     <article class="dl-card">
@@ -384,7 +383,7 @@
         <li>Enak dicoba dulu atau dibawa di folder mana pun</li>
         <li>Ukuran paket: lihat paket rilis</li>
       </ul>
-      <a class="btn btn-big" href="https://github.com/frhnkrnwn/swaland/releases/latest/download/Swaland-portable.zip">⬇ Unduh Portable</a>
+      <a class="btn btn-big" href="https://github.com/frhnkrnwn/swaland/releases/download/v1.0.1-beta.2/Swaland-portable.zip">↓ Unduh Portable</a>
       <p class="hint">Menghapusnya cukup tutup Swaland lalu hapus foldernya.</p>
     </article>
   </div>
@@ -427,7 +426,7 @@
     </ul>
   </article>
 </section>
-<section class="section"><div class="note"><p><strong>SHA-256 installer beta:</strong> <code>22a5c0d3c96021e95cb26138bc1dc69263ac2b1138e408fe7605f7635c533ede</code><br><strong>SHA-256 portable:</strong> <code>6a6e91cbb2edd8de09335c9f11152f75ec80f8ebd8b60d1760e075b043125b45</code></p></div></section>
+<section class="section"><div class="note"><p><strong>SHA-256 installer v1.0.1-beta.2:</strong> <code>c420cdb613b2719d4a2f8d297075d453d36fff07e1c61900660bfdb34047c6b3</code><br><strong>SHA-256 portable:</strong> <code>bacce2b9f4b2af384ece01d271b0eadef1cd75a1a4b82cb998f5e4d95ce30118</code></p></div></section>
 </main>
 
 <footer>
