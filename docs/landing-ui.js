@@ -86,3 +86,37 @@
 })();
 
 document.getElementById('heroSwa')?.addEventListener('click',e=>{e.currentTarget.classList.remove('lompat');void e.currentTarget.offsetWidth;e.currentTarget.classList.add('lompat')});
+
+/* Video promo: autoplay muted hanya bila gerak & data mengizinkan.
+   Reduced-motion / hemat data / koneksi lambat = poster diam, user yang putar. */
+(function () {
+  var video = document.getElementById("promoVideo");
+  var btn = document.getElementById("promoSound");
+  if (!video || !btn) return;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var conn = navigator.connection || {};
+  var hemat = conn.saveData || /^(slow-2g|2g)$/.test(conn.effectiveType || "");
+  if (!reduced && !hemat && "IntersectionObserver" in window) {
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { video.play().catch(function () {}); }
+        else { video.pause(); }
+      });
+    }, { threshold: 0.35 });
+    vio.observe(video);
+  } else {
+    btn.textContent = "▶ Putar video";
+  }
+  btn.addEventListener("click", function () {
+    if (video.paused) {
+      video.muted = false;
+      video.play().catch(function () {});
+      btn.textContent = "🔇 Matikan suara";
+      btn.setAttribute("aria-pressed", "true");
+    } else {
+      video.muted = !video.muted;
+      btn.textContent = video.muted ? "🔊 Nyalakan suara" : "🔇 Matikan suara";
+      btn.setAttribute("aria-pressed", String(!video.muted));
+    }
+  });
+})();

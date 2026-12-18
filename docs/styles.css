@@ -574,3 +574,12 @@ footer a{color:#D95400}
 @media (max-width:640px){.hero-swa{width:118px}.closing-swa{width:140px}}
 
 .hero-swa{cursor:pointer}.hero-swa.lompat{animation:swaLompat .55s ease}@keyframes swaLompat{0%,100%{transform:translateY(0)}35%{transform:translateY(-26px) scale(1.04)}60%{transform:translateY(2px) scale(.98)}}
+
+/* Video promo hero: autoplay muted, suara opsional */
+.promo-video{position:relative;max-width:880px;margin:2.6rem auto 0}
+.promo-video video{display:block;width:100%;height:auto;border-radius:28px;box-shadow:0 24px 60px rgba(160,80,10,.22);background:#FFE0C0}
+.promo-video figcaption{color:#8A7B6A;margin-top:.9rem;font-size:.95rem}
+.promo-sound{position:absolute;right:1rem;top:1rem;border:0;border-radius:999px;padding:.65rem 1.1rem;background:rgba(20,20,23,.88);color:#fff;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.promo-sound:hover{background:#F25C00}
+.promo-sound:focus-visible{outline:3px solid #FFB340;outline-offset:2px}
+@media (max-width:640px){.promo-video{margin-top:2rem}.promo-video video{border-radius:20px}.promo-sound{right:.7rem;top:.7rem;padding:.55rem .9rem;font-size:.9rem}}
