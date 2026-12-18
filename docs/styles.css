@@ -9,7 +9,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(900px 420px at 50% -200px,rgba(255,122,0,.10),transparent 65%),var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased}
+body{margin:0;background:radial-gradient(900px 420px at 50% -200px,rgba(255,122,0,.26),transparent 65%),var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:var(--orange2)}
 :focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px}
 .skip{position:absolute;left:-9999px;top:0;background:var(--orange);color:#14100b;padding:.6rem 1rem;z-index:50;font-weight:700}
@@ -44,7 +44,7 @@ h2{font-size:clamp(1.7rem,4vw,2.6rem);letter-spacing:-.02em}
 
 /* Hero */
 .hero{position:relative;text-align:center;padding:clamp(2.5rem,7vw,5rem) clamp(1rem,4vw,3rem) 3rem;overflow:hidden}
-.glow{position:absolute;inset:-34% 2% auto;height:640px;background:radial-gradient(closest-side,rgba(255,122,0,.13),transparent 70%);filter:blur(48px);pointer-events:none}
+.glow{position:absolute;inset:-34% 2% auto;height:640px;background:radial-gradient(closest-side,rgba(255,122,0,.34),rgba(242,92,0,.12) 55%,transparent 72%);filter:blur(48px);pointer-events:none}
 .badge{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:var(--muted);padding:.35rem 1rem;border-radius:999px;font-weight:600;font-size:.92rem;position:relative}
 .badge .dot{width:9px;height:9px;border-radius:50%;background:var(--orange);animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
@@ -53,7 +53,7 @@ h2{font-size:clamp(1.7rem,4vw,2.6rem);letter-spacing:-.02em}
 .cta{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap;position:relative}
 .stats{list-style:none;display:flex;gap:clamp(1.2rem,5vw,3.5rem);justify-content:center;flex-wrap:wrap;padding:0;margin:2.4rem auto 0;position:relative}
 .stats li{display:flex;flex-direction:column}
-.stats strong{font-size:1.45rem;letter-spacing:-.02em;color:var(--text)}
+.stats strong{font-size:1.45rem;letter-spacing:-.02em;color:#FF8A1E}
 .stats span{color:var(--muted);font-size:.9rem}
 
 /* Stage / screen mockup */
@@ -141,7 +141,7 @@ input[type="number"]{width:7.2rem}
 .section{max-width:1080px;margin:0 auto;padding:clamp(2.6rem,6vw,4.5rem) clamp(1rem,4vw,2rem) 0}
 .groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;margin-top:2rem}
 .group{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem}
-.group.highlight{border-color:rgba(255,122,0,.45);background:var(--card)}
+.group.highlight{border-color:rgba(255,122,0,.55);background:linear-gradient(160deg,rgba(255,122,0,.14),var(--card) 65%)}
 .group h3{font-size:1.15rem}
 .group ul{margin:0;padding-left:1.15rem;color:var(--muted);display:grid;gap:.5rem}
 .group li strong{color:var(--text)}
@@ -196,11 +196,11 @@ footer em{font-style:normal;color:var(--orange)}
 .dl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.1rem;margin-top:1.8rem}
 .dl-card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:1.8rem}
 .dl-card h3{font-size:1.6rem;margin-top:.5rem}
-.dl-main{background:var(--card);color:var(--text);border-color:rgba(255,122,0,.55);box-shadow:0 20px 48px rgba(0,0,0,.45)}
-.dl-main .dl-list{color:var(--muted)}
+.dl-main{background:linear-gradient(150deg,#FF8A1E,#F25C00);color:#1A0E02;border-color:transparent;box-shadow:0 20px 48px rgba(255,122,0,.30)}
+.dl-main .dl-list{color:#3A1E04}
 .dl-tag{display:inline-block;margin:.9rem 0 0;font-weight:800;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,122,0,.16);color:#FF9A3D;border-radius:999px;padding:.22rem .8rem}
 .dl-tag-silver{background:transparent;color:var(--silver);border:1px solid rgba(196,196,206,.55)}
-.hint-dark{color:var(--muted);font-size:.92rem;margin:.9rem 0 0}
+.hint-dark{color:#3A1E04;font-size:.92rem;margin:.9rem 0 0}
 .dock-logo{display:grid;place-items:center;background:#17171B!important;border:1px solid rgba(255,255,255,.10)}
 .dock-logo img{display:block;pointer-events:none}
 
