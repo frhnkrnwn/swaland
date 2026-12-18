@@ -413,13 +413,13 @@ footer{padding-bottom:5.5rem}
 .light-sec .privacy-grid p{color:#6B6B70}
 
 /* Grid fitur kecil ala Layzee: ikon duotone wadah 44 radius 12, satu fitur satu baris pendek */
-.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:2rem}
-.feat{display:flex;gap:.9rem;align-items:flex-start;background:#fff;border:1px solid rgba(0,0,0,.06);
-  border-radius:20px;padding:1.1rem 1.15rem;box-shadow:0 8px 28px rgba(120,72,0,.07)}
-.feat-ico{width:44px;height:44px;flex:0 0 44px;border-radius:12px;display:grid;place-items:center;
-  background:linear-gradient(150deg,#FFE3C2,#FFC98F);color:#C24E00}
-.feat h3{font-size:1rem;margin:.15rem 0 .25rem;line-height:1.3}
-.feat p{margin:0;color:#6B6B70;font-size:.92rem;line-height:1.5}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.feat{display:flex;gap:1rem;align-items:flex-start;background:#fff;border:1.5px solid #1A1A1C;border-radius:22px;padding:1.35rem 1.4rem;box-shadow:0 2px 0 #1A1A1C}
+.feat-ico{width:46px;height:46px;flex:0 0 46px;border-radius:14px;display:grid;place-items:center;background:#FFF1E0;color:#E85D00;border:1px solid rgba(255,122,0,.25)}
+.feat h3{font-size:1.05rem;margin:.2rem 0 .35rem;line-height:1.3;color:#1A1A1C}
+.feat p{margin:0;color:#6B6B70;font-size:.95rem;line-height:1.55}
+.sec-badge{display:inline-block;background:#1A1A1C;color:#fff;font-size:.8rem;font-weight:800;letter-spacing:.04em;border-radius:999px;padding:.35rem .9rem;margin-bottom:1rem}
+.sec-badge b{color:#FFB340}
 @media (max-width:960px){.feat-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:600px){.feat-grid{grid-template-columns:1fr}.feat{padding:1rem}}
 
