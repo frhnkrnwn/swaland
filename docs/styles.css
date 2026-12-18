@@ -373,3 +373,10 @@ body{padding-bottom:4.5rem}
   .sub{font-size:.98rem;margin-bottom:1.2rem}
   .stats{margin-top:1.5rem}
 }
+/* Dock: baseline sama, glyph tengah, magnify dari bawah tanpa geser tetangga */
+.dock{align-items:flex-end}
+.dock-icon{display:grid;place-items:center;transform-origin:50% 100%;margin:0}
+.dock-icon svg{display:block;margin:0}
+.dock-icon:hover{z-index:2}
+.glow{display:none}
+body{background:#000}

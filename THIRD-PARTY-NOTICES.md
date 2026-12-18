@@ -15,3 +15,6 @@ Layanan daring opsional yang dihubungi aplikasi atas tindakan pengguna:
 Open-Meteo (cuaca), LRCLIB (lirik), MyMemory (terjemahan), open.er-api.com
 (kurs), Google Gemini API dengan kunci milik pengguna sendiri, dan feed
 iCal Google Calendar milik pengguna sendiri.
+
+- **Lucide** (geometri ikon, lisensi ISC) — Lucide Contributors.
+  https://lucide.dev

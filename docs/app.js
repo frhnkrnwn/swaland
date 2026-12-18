@@ -255,7 +255,7 @@ if (typeof document !== "undefined") {
     dockIcons.forEach(function (icon, i) {
       var dist = Math.abs(i - center);
       var scale = reduced ? 1 : Math.max(1, 1.45 - dist * 0.22);
-      icon.style.transform = "scale(" + scale + ") translateY(" + (-(scale - 1) * 14) + "px)";
+      icon.style.transform = "scale(" + scale + ")";
     });
   }
   dockIcons.forEach(function (icon, i) {
