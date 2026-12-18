@@ -34,6 +34,7 @@
     <a href="#unduh">Unduh</a>
     <a href="#faq">FAQ</a>
   </nav>
+  <a class="btn-star" href="https://github.com/frhnkrnwn/swaland" target="_blank" rel="noopener">Traktir kopi</a>
   <a class="btn-star" href="https://github.com/frhnkrnwn/swaland" target="_blank" rel="noopener" aria-label="Beri bintang Swaland di GitHub"><span aria-hidden="true">★</span><span class="star-text"> Beri bintang</span></a>
   <a class="btn btn-small" href="#unduh">↓ Unduh</a>
 </header>
@@ -92,7 +93,7 @@
                   <small>Artis Kesayangan · dari pemutar musikmu</small>
                   <p class="lyric" id="lyricLine" aria-live="off">“Baris lirik berjalan sinkron di sini…”</p>
                 </div>
-              </div>
+              <span class="wave" aria-hidden="true"><i style="height:10px"></i><i style="height:18px"></i><i style="height:13px"></i><i style="height:20px"></i><i style="height:11px"></i></span></div>
               <div class="progress" aria-hidden="true"><span id="progBar"></span></div>
               <div class="times"><span id="timeNow">0:00</span><span>3:24</span></div>
               <div class="controls">
@@ -305,6 +306,16 @@
   <p class="lead">Tangkap layar penuh atau area, tersimpan rapi, dan OCR offline membaca teks dari gambar clipboard — tanpa internet, tanpa unggah ke mana pun.</p>
   <div class="demo-card"><p class="chat-a">Hasil OCR: "Rapat Jumat 09.00 — bawa bukti, bukan janji."</p></div>
 </section>
+<section class="section reveal">
+  <h2>Waktu sholat, <span class="accent">Swa yang ngingetin</span></h2>
+  <p class="lead">Jadwal offline kriteria Kemenag, hitung mundur, kurva matahari, dzikir — dan kalau kamu lagi rapat, pengingatnya diam, cukup menyala pelan.</p>
+  <div class="demo-card pill-demo"><span class="swa-dot" aria-hidden="true"></span> Maghrib 18:05 · 42 menit lagi, santai dulu.</div>
+</section>
+<section class="section reveal">
+  <h2>HP ke PC, <span class="accent">tanpa kabel</span></h2>
+  <p class="lead">Pindai QR, masukkan PIN, file dari HP mendarat di kapsul. Server lokal hanya jalan saat kamu nyalakan.</p>
+  <div class="demo-card"><p class="chat-a">foto-liburan.jpg diterima · tersimpan di Shelf, siap dibuka.</p></div>
+</section>
 <section id="upgrade" class="section reveal">
   <h2>Upgrade yang <span class="accent">terasa tiap hari</span></h2>
   <p class="lead">Kapsul cantik saja tidak cukup. Swaland dirancang untuk benar-benar dipakai setiap hari — termasuk saat kamu main game atau memakai laptop kelas hemat.</p>
@@ -414,20 +425,16 @@
 </section>
 
 <!-- ============ FAQ ============ -->
-<section id="faq" class="section reveal">
+<section id="faq" class="section faq-light reveal">
   <h2>Sering ditanyakan</h2>
   <div class="faq">
-    <div class="faq-item"><button aria-expanded="false">Apakah Swaland gratis?</button><div class="faq-body" hidden><p>Ya, gratis penuh. Tidak ada versi berbayar, tidak ada fitur yang dikunci, tidak ada iklan.</p></div></div>
-    <div class="faq-item"><button aria-expanded="false">Perlu buat akun?</button><div class="faq-body" hidden><p>Tidak. Unduh, jalankan, langsung pakai. Swaland tidak meminta nama, email, atau login apa pun.</p></div></div>
-    <div class="faq-item"><button aria-expanded="false">Data saya disimpan di mana?</button><div class="faq-body" hidden><p>Di PC-mu sendiri. Pengaturan, shelf file, clipboard, dan dzikir tidak dikirim ke server mana pun. Online hanya untuk mengambil lirik dari LRCLIB dan mengecek pembaruan.</p></div></div>
-    <div class="faq-item"><button aria-expanded="false">Jadwal sholatnya dari mana?</button><div class="faq-body" hidden><p>Dihitung langsung di perangkatmu dengan kriteria Kemenag (Subuh 20°, Isya 18°), jadi tetap akurat tanpa internet. Pilih kota preset se-Indonesia atau masukkan lat/lon manual.</p></div></div>
-    <div class="faq-item"><button aria-expanded="false">Mengganggu saat main game?</button><div class="faq-body" hidden><p>Tidak. Mode Game membuat Swaland minggir otomatis saat aplikasi layar penuh berjalan dan mengurangi beban CPU, jadi permainanmu tidak diganggu kapsul melayang.</p></div></div>
-    <div class="faq-item"><button aria-expanded="false">Laptop spek rendah kuat?</button><div class="faq-body" hidden><p>Kuat. Mode Hemat membuat polling adaptif dan animasi dikurangi, dan skala island bisa diatur 75–130%. Swaland dirancang ringan untuk Windows 10/11 di PC/laptop kelas mana pun.</p></div></div>
-    <div class="faq-item"><button aria-expanded="false">Notifikasi aplikasi lain muncul juga?</button><div class="faq-body" hidden><p>Jujur saja: yang muncul adalah notifikasi internal Swaland (misalnya pengingat sholat dan timer selesai), bukan notifikasi dari semua aplikasi lain.</p></div></div>
-    <div class="faq-item"><button aria-expanded="false">Installer atau Portable, pilih yang mana?</button><div class="faq-body" hidden><p>Installer paling praktis untuk pemakaian harian. Portable cocok bila kamu mau mencoba dulu tanpa memasang apa pun — ekstrak, jalankan, selesai. Isi fiturnya sama.</p></div></div>
-    <div class="faq-item"><button aria-expanded="false">Swaland open-source?</button><div class="faq-body" hidden><p>Swaland gratis dipakai untuk semua pengguna Windows, dengan lisensi proprietary — jadi bukan open-source. Halaman rilis dan unduhannya tetap terbuka untuk umum di GitHub.</p></div></div>
-    <div class="faq-item"><button aria-expanded="false">Fitur bertanda “Segera” itu apa?</button><div class="faq-body" hidden><p>Untuk sekarang semua fitur bertanda 1.0 sudah ada di rilis pertama. Bila nanti ada fitur baru, kami tandai jujur di sini.</p></div></div>
-    <div class="faq-item"><button aria-expanded="false">Bagaimana cara update dan menghapus?</button><div class="faq-body" hidden><p>Swaland punya pemeriksa pembaruan bawaan yang memberi tahu bila versi baru rilis. Versi Installer dihapus lewat pengaturan aplikasi Windows; versi Portable cukup ditutup lalu foldernya dihapus.</p></div></div>
+    <div class="faq-item"><button aria-expanded="false">Beneran gratis?</button><div class="faq-body" hidden><p>Beneran. Semua fitur gratis selamanya, tanpa akun, tanpa iklan, tanpa versi berbayar yang mengunci fitur.</p></div></div>
+    <div class="faq-item"><button aria-expanded="false">Berat nggak di PC?</button><div class="faq-body" hidden><p>Nggak. Kalau lagi diam, Swa nggak kerja. Fitur yang nggak kamu nyalakan nggak makan memori, dan Mode Hemat bikin polling-nya pelan.</p></div></div>
+    <div class="faq-item"><button aria-expanded="false">Data saya dikirim ke mana?</button><div class="faq-body" hidden><p>Ke mana-mana nggak. Pengaturan, to-do, shelf, dan clipboard tinggal di PC kamu. Tanpa akun, tanpa pelacakan.</p></div></div>
+    <div class="faq-item"><button aria-expanded="false">Butuh internet?</button><div class="faq-body" hidden><p>Nggak wajib. Jadwal sholat, timer, dan pengingat jalan offline. Internet cuma buat lirik, cuaca, dan cek pembaruan.</p></div></div>
+    <div class="faq-item"><button aria-expanded="false">Lirik lagunya dari mana? Aman buat akun Spotify?</button><div class="faq-body" hidden><p>Dari LRCLIB, database lirik terbuka. Swaland nggak login ke Spotify atau YouTube, jadi akunmu aman.</p></div></div>
+    <div class="faq-item"><button aria-expanded="false">Mengganggu saat main game?</button><div class="faq-body" hidden><p>Nggak. Mode Game bikin Swaland minggir sendiri saat aplikasi layar penuh jalan.</p></div></div>
+    <div class="faq-item"><button aria-expanded="false">Nemu bug atau ada yang aneh?</button><div class="faq-body" hidden><p>Klik tombol Lapor bug di pojok kanan bawah. Ceritakan aja apa yang terjadi, nggak perlu akun.</p></div></div>
   </div>
 </section>
 
@@ -447,6 +454,14 @@
   </article>
 </section>
 <section class="section"><div class="note"><p><strong>SHA-256 installer v1.0.1-beta.2:</strong> <code>c420cdb613b2719d4a2f8d297075d453d36fff07e1c61900660bfdb34047c6b3</code><br><strong>SHA-256 portable:</strong> <code>bacce2b9f4b2af384ece01d271b0eadef1cd75a1a4b82cb998f5e4d95ce30118</code></p></div></section>
+<section class="section reveal">
+  <div class="closing-card">
+    <svg viewBox="0 0 64 64" width="120" height="120" aria-hidden="true"><rect x="6" y="16" width="52" height="36" rx="18" fill="#1c1c22"/><line x1="32" y1="16" x2="32" y2="9" stroke="#ff7a00" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="6" r="4" fill="#ff7a00"/><ellipse cx="22" cy="32" rx="4.5" ry="5.5" fill="#fff"/><ellipse cx="42" cy="32" rx="4.5" ry="5.5" fill="#fff"/></svg>
+    <h2>Biar Swa yang urus.</h2>
+    <p>Download gratis untuk Windows 10/11. Satu klik pasang, langsung jalan.</p>
+    <a class="btn btn-big" href="#unduh">↓ Unduh untuk Windows</a>
+  </div>
+</section>
 </main>
 <a class="bug-fab" href="https://github.com/frhnkrnwn/swaland/issues/new" target="_blank" rel="noopener" aria-label="Lapor bug Swaland">Lapor bug</a>
 

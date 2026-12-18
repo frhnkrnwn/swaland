@@ -333,3 +333,43 @@ body{background:#000}
 .swa-dot{width:26px;height:26px;border-radius:50%;background:#2C2C2E;flex:0 0 auto;
   box-shadow:inset 0 0 0 2px #48484A, inset -6px 0 0 -2px #FF9F0A}
 .dock-icon svg{position:relative;z-index:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+
+/* ===== v4: tiru pola Layzee, cacat v3 dibereskan ===== */
+.hero{padding-bottom:5.5rem}
+.stats{padding-bottom:1rem}
+body{padding-bottom:4.5rem}
+.bug-fab{bottom:max(1rem,env(safe-area-inset-bottom))}
+.swa svg{width:52px;height:52px}
+.cover{width:88px;height:88px;border-radius:20px;font-size:2.2rem;background:linear-gradient(145deg,#FFB340,#F25C00);color:#1A0E02;box-shadow:0 10px 24px rgba(242,92,0,.35),inset 0 1px 0 rgba(255,255,255,.5)}
+.track-meta strong{font-size:1.12rem;display:block;white-space:nowrap;overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+.wave{display:flex;gap:3px;align-items:center;margin-left:auto}
+.wave i{width:3px;border-radius:2px;background:#FF9F0A;display:block}
+@media (max-width:640px){.hero{padding-bottom:6.5rem}.cover{width:72px;height:72px}.swa svg{width:44px;height:44px}}
+
+/* FAQ terang krem kontras hero hitam, pola Layzee */
+.faq-light{background:#FFF8EE;color:#1A1A1C;border-radius:36px;margin-top:clamp(2.6rem,6vw,4.5rem);
+  padding-bottom:clamp(2rem,5vw,3rem)}
+.faq-light h2{color:#1A1A1C}
+.faq-light .faq-item{background:#fff;border:1px solid rgba(0,0,0,.06);border-radius:22px;
+  box-shadow:0 8px 28px rgba(120,72,0,.08)}
+.faq-light .faq-item>button{color:#1A1A1C;padding:1.25rem 1.5rem;font-size:1.05rem}
+.faq-light .faq-item>button::after{color:#FF7A00}
+.faq-light .faq-body{color:#6B6B70;padding:0 1.5rem 1.3rem;line-height:1.65}
+.closing-card{background:#000;border:1px solid rgba(255,255,255,.12);border-radius:36px;
+  text-align:center;padding:3rem 1.5rem}
+.closing-card h2{font-size:clamp(2rem,6vw,3.2rem)}
+.closing-card p{color:#AEAEB2;margin:0 0 1.6rem}
+.nav .btn{white-space:nowrap}
+@media (max-width:640px){
+  .btn-star[aria-label]{display:none}
+  .nav{gap:.45rem;padding:.4rem .4rem .4rem .65rem}
+  .stats{margin-bottom:3.2rem}
+  .bug-fab{padding:.48rem .85rem;font-size:.85rem}
+}
+@media (max-width:640px){
+  .hero{padding-top:1.6rem}
+  .hero h1{font-size:2.35rem}
+  .sub{font-size:.98rem;margin-bottom:1.2rem}
+  .stats{margin-top:1.5rem}
+}
