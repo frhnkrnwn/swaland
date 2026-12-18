@@ -249,23 +249,7 @@ if (typeof document !== "undefined") {
     island.style.fontSize = (v / 100) + "rem";
   });
 
-  /* ---------- Dock magnify ---------- */
-  var dockIcons = Array.prototype.slice.call(document.querySelectorAll(".dock-icon"));
-  function magnify(center) {
-    dockIcons.forEach(function (icon, i) {
-      var dist = Math.abs(i - center);
-      var scale = reduced ? 1 : Math.max(1, 1.45 - dist * 0.22);
-      icon.style.transform = "scale(" + scale + ")";
-    });
-  }
-  dockIcons.forEach(function (icon, i) {
-    icon.addEventListener("mouseenter", function () { magnify(i); });
-    icon.addEventListener("focus", function () { magnify(i); });
-    icon.addEventListener("click", function () { $("headSub").textContent = "Dock: " + icon.getAttribute("aria-label"); });
-  });
-  $("dock").addEventListener("mouseleave", function () {
-    dockIcons.forEach(function (icon) { icon.style.transform = ""; });
-  });
+  /* Dock magnify + nav sheet + fab: lihat landing-ui.js */
 
   /* ---------- FAQ accordion ---------- */
   document.querySelectorAll(".faq-item > button").forEach(function (btn) {
