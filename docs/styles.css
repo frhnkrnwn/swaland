@@ -572,3 +572,5 @@ footer a{color:#D95400}
 .swa-pill{flex:0 0 auto}
 .closing-swa{display:block;margin:0 auto .6rem;width:170px;height:auto}
 @media (max-width:640px){.hero-swa{width:118px}.closing-swa{width:140px}}
+
+.hero-swa{cursor:pointer}.hero-swa.lompat{animation:swaLompat .55s ease}@keyframes swaLompat{0%,100%{transform:translateY(0)}35%{transform:translateY(-26px) scale(1.04)}60%{transform:translateY(2px) scale(.98)}}

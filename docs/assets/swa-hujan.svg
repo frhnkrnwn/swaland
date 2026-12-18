@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 116" role="img" aria-label="Swa, kucing oranye Swaland">
+<style>
+.badan{transform-origin:60px 108px;animation:napas 3.4s ease-in-out infinite}
+@keyframes napas{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,0.985)}}
+.mata{transform-origin:center;transform-box:fill-box;animation:kedip 4.4s infinite}
+@keyframes kedip{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.ekor{transform-origin:88px 92px;animation:goyang 2.6s ease-in-out infinite}
+@keyframes goyang{0%,100%{transform:rotate(0deg)}50%{transform:rotate(-7deg)}}
+@media (prefers-reduced-motion:reduce){.badan,.mata,.ekor{animation:none}}
+</style>
+<defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFA63D"/><stop offset="1" stop-color="#F97300"/></linearGradient></defs>
+<g class="badan">
+<g class="ekor"><path d="M88 94 Q110 90 106 62" fill="none" stroke="#F97300" stroke-width="10" stroke-linecap="round"/><path d="M106 62 Q105 56 103 52" fill="none" stroke="#23232B" stroke-width="10" stroke-linecap="round"/></g>
+<ellipse cx="60" cy="92" rx="27" ry="20" fill="url(#b)"/>
+<ellipse cx="60" cy="94" rx="14" ry="12" fill="#FFD9A8"/>
+<ellipse cx="36" cy="88" rx="8" ry="13" fill="url(#b)" transform="rotate(18 36 88)"/>
+<ellipse cx="84" cy="88" rx="8" ry="13" fill="url(#b)" transform="rotate(-18 84 88)"/>
+<ellipse cx="47" cy="110" rx="10" ry="5.5" fill="#F97300"/><ellipse cx="73" cy="110" rx="10" ry="5.5" fill="#F97300"/>
+<path d="M30 32 L25 8 L51 20 Z" fill="url(#b)"/><path d="M90 32 L95 8 L69 20 Z" fill="url(#b)"/>
+<path d="M32 27 L29.5 15 L43 21 Z" fill="#FFD9B3"/><path d="M88 27 L90.5 15 L77 21 Z" fill="#FFD9B3"/>
+<ellipse cx="60" cy="50" rx="39" ry="34" fill="url(#b)"/>
+<rect x="24" y="38" width="72" height="27" rx="13.5" fill="#23232B"/>
+<ellipse cx="42" cy="45" rx="11" ry="4.5" fill="#FFFFFF" opacity="0.16"/>
+<circle class="mata" cx="47" cy="52" r="3.6" fill="#0B0B10"/><circle class="mata" cx="73" cy="52" r="3.6" fill="#0B0B10"/>
+<ellipse cx="35" cy="68" rx="6" ry="3.6" fill="#FFB37A" opacity="0.9"/><ellipse cx="85" cy="68" rx="6" ry="3.6" fill="#FFB37A" opacity="0.9"/>
+<path d="M56 66 Q60 70 64 66" fill="none" stroke="#5C2A08" stroke-width="2.8" stroke-linecap="round"/>
+<path d="M13 58 L29 60 M14 68 L29 65 M107 58 L91 60 M106 68 L91 65" stroke="#8A4A16" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="60" y1="18" x2="60" y2="9" stroke="#23232B" stroke-width="4" stroke-linecap="round"/>
+<circle cx="60" cy="6.5" r="6" fill="#FF9F0A"/><circle cx="58" cy="4.5" r="2" fill="#FFE3B3"/>
+<path d="M22 30 Q60 -6 98 30 Q86 22 74 30 Q60 22 46 30 Q34 22 22 30Z" fill="#23232B"/><path d="M60 12 Q74 20 82 29 Q74 23 66 28 Q62 19 60 12Z" fill="#FF7A00"/><line x1="60" y1="12" x2="60" y2="58" stroke="#23232B" stroke-width="3.4" stroke-linecap="round"/><path d="M60 58 q0 8 -7 7" fill="none" stroke="#23232B" stroke-width="3.4" stroke-linecap="round"/><path d="M18 44 q3 6 0 8 q-3-2 0-8M104 48 q3 6 0 8 q-3-2 0-8" fill="#64D2FF"/>
+</g>
+</svg>

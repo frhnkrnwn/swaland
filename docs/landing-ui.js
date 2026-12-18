@@ -84,3 +84,5 @@
   }, { passive: true });
   renderFab();
 })();
+
+document.getElementById('heroSwa')?.addEventListener('click',e=>{e.currentTarget.classList.remove('lompat');void e.currentTarget.offsetWidth;e.currentTarget.classList.add('lompat')});
