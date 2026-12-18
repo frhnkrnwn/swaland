@@ -1,21 +1,30 @@
-MIT License
+Hak Cipta (c) 2026 Farhan / Swadaya. Seluruh hak dilindungi.
 
-Copyright (c) 2026 Swaland contributors
+Swaland boleh diunduh dan digunakan secara gratis untuk keperluan pribadi
+maupun pekerjaan.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Tanpa izin tertulis dari pemegang hak cipta, kamu TIDAK boleh:
+- menjual, menyewakan, atau mendistribusikan ulang berkas Swaland
+  (bagikan saja tautan situs atau halaman Releases resmi);
+- membongkar (decompile/disassemble), mengubah, atau membuat karya
+  turunan dari Swaland;
+- memakai nama, logo, atau desain Swaland untuk produk lain.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Kode sumber Swaland tidak dibuka untuk publik. Repositori ini hanya berisi
+situs (folder docs/) dan berkas unduhan di halaman Releases. Isi situs juga
+dilindungi hak cipta.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+PERANGKAT LUNAK INI DISEDIAKAN "APA ADANYA", TANPA JAMINAN APA PUN, BAIK
+TERSURAT MAUPUN TERSIRAT. PEMEGANG HAK CIPTA TIDAK BERTANGGUNG JAWAB ATAS
+KERUGIAN APA PUN YANG TIMBUL DARI PENGGUNAAN PERANGKAT LUNAK INI.
+
+---
+
+Copyright (c) 2026 Farhan / Swadaya. All rights reserved.
+
+Swaland is free to download and use for personal or work purposes.
+Redistribution, resale, decompilation, modification, derivative works, and
+use of the Swaland name, logo, or design for other products are not
+permitted without written permission. The source code is not public; this
+repository contains only the website (docs/) and release downloads.
+Provided "as is", without warranty of any kind.

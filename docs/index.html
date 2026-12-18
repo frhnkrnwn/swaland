@@ -4,48 +4,55 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Swaland — Dynamic Island untuk Windows 10/11</title>
-<meta name="description" content="Swaland adalah Dynamic Island untuk Windows 10/11: musik dan lirik sinkron, jadwal sholat offline, timer Pomodoro, shelf file, clipboard, transfer dari HP ber-PIN, status sistem, Mode Game, dan Mode Hemat. Gratis, tanpa akun, data lokal.">
-<meta name="theme-color" content="#0b0b0e">
+<meta name="description" content="Swaland adalah Dynamic Island untuk Windows 10/11: musik dan lirik sinkron, jadwal sholat offline, timer Pomodoro, kalender, cuaca, shelf file, clipboard, sambung HP via QR dan PIN, status sistem, Mode Game, dan Mode Hemat. Gratis, tanpa akun, data lokal.">
+<meta name="theme-color" content="#0A0A0C">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Swaland — Dynamic Island untuk Windows">
 <meta property="og:description" content="Musik, lirik, sholat, timer, dan file — semua hidup di kapsul kecil di atas layarmu. Gratis, tanpa akun, data lokal.">
 <meta property="og:url" content="https://frhnkrnwn.github.io/swaland/">
-<meta property="og:image" content="https://frhnkrnwn.github.io/swaland/assets/logo.svg">
-<meta name="twitter:card" content="summary">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://frhnkrnwn.github.io/swaland/assets/favicon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip" href="#fitur">Lompat ke fitur</a>
 
+<div class="nav-wrap">
 <header class="nav">
   <a class="brand" href="#" aria-label="Swaland, kembali ke atas">
-    <img src="assets/logo.svg" alt="" width="44" height="44">
+    <span class="logo-tile"><img src="assets/logo-mark.svg" alt="" width="34" height="28"></span>
     <span>Swa<em>land</em></span>
   </a>
   <nav aria-label="Navigasi utama">
     <a href="#fitur">Fitur</a>
-    <a href="#unggul">Keunggulan</a>
-    <a href="#privasi">Privasi</a>
+    <a href="#upgrade">Upgrade</a>
+    <a href="#unduh">Unduh</a>
     <a href="#faq">FAQ</a>
-    <a href="https://github.com/frhnkrnwn/swaland" target="_blank" rel="noopener">GitHub</a>
   </nav>
-  <a class="btn btn-small" href="#unduh">Unduh gratis</a>
+  <a class="btn-star" href="https://github.com/frhnkrnwn/swaland" target="_blank" rel="noopener" aria-label="Beri bintang Swaland di GitHub"><span aria-hidden="true">★</span> Beri bintang</a>
+  <a class="btn btn-small" href="#unduh">⬇ Unduh</a>
 </header>
+</div>
 
 <main>
 <!-- ============ HERO ============ -->
 <section class="hero">
   <div class="glow" aria-hidden="true"></div>
+  <span class="logo-tile logo-tile-hero"><img src="assets/logo-mark.svg" alt="Logo Swaland" width="76" height="63"></span>
   <p class="badge"><span class="dot" aria-hidden="true"></span>Baru · Swaland 1.0 untuk Windows 10/11</p>
   <h1>Bagian atas layarmu,<br>sekarang <span class="accent">kerja buat kamu.</span></h1>
-  <p class="sub">Satu kapsul kecil yang hidup di tengah atas layar: musik dengan lirik sinkron, jadwal sholat offline, timer fokus, shelf file, clipboard, sampai status CPU — tanpa membuka jendela baru, tanpa akun, tanpa iklan.</p>
+  <p class="sub">Satu kapsul hitam beraksen oranye yang hidup di tengah atas layar: musik dengan lirik sinkron, jadwal sholat offline, kalender, cuaca, timer fokus, shelf file, clipboard, sampai status CPU — tanpa membuka jendela baru, tanpa akun, tanpa iklan.</p>
   <div class="cta">
     <a class="btn btn-big" href="#unduh">⬇ Unduh untuk Windows</a>
     <a class="btn btn-ghost btn-big" href="#fitur">Lihat fitur</a>
   </div>
   <ul class="stats" aria-label="Ringkasan Swaland">
-    <li><strong>30+</strong><span>fitur dalam satu kapsul</span></li>
+    <li><strong>30+</strong><span>fitur &amp; widget satu kapsul</span></li>
     <li><strong>Gratis</strong><span>tanpa versi berbayar</span></li>
     <li><strong>Tanpa akun</strong><span>langsung pakai</span></li>
     <li><strong>Data lokal</strong><span>tanpa iklan &amp; telemetri</span></li>
@@ -63,7 +70,7 @@
             </span>
             <span class="head-mid">
               <strong id="headTitle">Swaland</strong>
-              <small id="headSub">Halo, aku Swa 👋</small>
+              <small id="headSub">Halo, aku Swa</small>
             </span>
             <span class="head-clock" id="liveClock" aria-label="Jam saat ini">--:--</span>
             <span class="chev" aria-hidden="true">▾</span>
@@ -171,13 +178,13 @@
 
       <div class="dock-row">
         <div class="dock" id="dock" aria-label="Contoh dock Swaland">
-          <button class="dock-icon" style="--c:#ff7a1a" aria-label="Swaland">S</button>
-          <button class="dock-icon" style="--c:#3b82f6" aria-label="Browser">◎</button>
-          <button class="dock-icon" style="--c:#22c55e" aria-label="Chat">✉</button>
-          <button class="dock-icon" style="--c:#a855f7" aria-label="Musik">♪</button>
-          <button class="dock-icon" style="--c:#eab308" aria-label="File">▦</button>
-          <button class="dock-icon" style="--c:#ec4899" aria-label="Foto">❀</button>
-          <button class="dock-icon" style="--c:#64748b" aria-label="Pengaturan">⚙</button>
+          <button class="dock-icon dock-logo" style="--c:#FF7A00" aria-label="Swaland"><img src="assets/logo-mark.svg" alt="" width="30" height="25"></button>
+          <button class="dock-icon" style="--c:#FFB340" aria-label="Browser">◎</button>
+          <button class="dock-icon" style="--c:#F25C00" aria-label="Chat">✉</button>
+          <button class="dock-icon" style="--c:#C4C4CE" aria-label="Musik">♪</button>
+          <button class="dock-icon" style="--c:#FF7A00" aria-label="File">▦</button>
+          <button class="dock-icon" style="--c:#8a8a96" aria-label="Foto">❀</button>
+          <button class="dock-icon" style="--c:#45454E" aria-label="Pengaturan">⚙</button>
         </div>
         <div class="status-pill" aria-label="Status contoh">
           <span id="dockClock">--:--</span><span aria-hidden="true">·</span>
@@ -195,96 +202,121 @@
   <h2>Satu kapsul, <span class="accent">banyak kerjaan beres</span></h2>
   <p class="lead">Semua yang sering kamu intip sepanjang hari, dikumpulkan di satu tempat yang selalu dalam jangkauan mata — dan minggir sendiri saat tidak dibutuhkan.</p>
 
+  <p class="badge-legend"><span class="fbadge">1.0</span> inti rilis pertama &nbsp;·&nbsp; <span class="fbadge soon">Segera</span> menyusul di pembaruan berikutnya — kami tandai jujur, bukan dijanjikan diam-diam.</p>
   <div class="groups">
     <article class="group">
-      <h3>🎵 Musik</h3>
+      <h3>🎵 Musik &amp; lirik</h3>
       <ul>
-        <li class="star"><strong>Lirik sinkron LRCLIB</strong> — baris lirik berjalan mengikuti lagu</li>
+        <li class="star"><strong>Lirik sinkron LRCLIB</strong> — baris lirik berjalan mengikuti lagu <span class="fbadge">1.0</span></li>
         <li>Kontrol putar/jeda, lagu berikut &amp; sebelumnya</li>
-        <li>Sampul album, judul, dan nama artis</li>
-        <li>Bilah kemajuan lagu yang selalu terlihat</li>
+        <li>Sampul album, judul, artis, dan bilah kemajuan</li>
       </ul>
     </article>
     <article class="group">
-      <h3>🕌 Ibadah &amp; sehat</h3>
+      <h3>🕌 Ibadah</h3>
       <ul>
-        <li class="star"><strong>Jadwal sholat offline</strong> kriteria Kemenag, dihitung di perangkat</li>
-        <li>Hitung mundur dan pengingat waktu sholat</li>
+        <li class="star"><strong>Jadwal sholat offline</strong> kriteria Kemenag, dihitung di perangkat <span class="fbadge">1.0</span></li>
+        <li>Pengingat adzan + hitung mundur waktu berikutnya</li>
         <li class="star"><strong>Penghitung dzikir</strong> langsung di kapsul</li>
-        <li>Kota preset se-Indonesia + lat/lon manual</li>
+        <li>Arah kiblat <span class="fbadge">1.0</span></li>
       </ul>
     </article>
     <article class="group">
-      <h3>🗂 Produktif</h3>
+      <h3>⏱ Waktu &amp; rencana</h3>
       <ul>
-        <li>Timer &amp; Pomodoro untuk sesi fokus</li>
-        <li>Shelf file — parkir file sebentar, ambil lagi nanti</li>
-        <li>Riwayat clipboard, siap tempel ulang</li>
-        <li class="star"><strong>Transfer dari HP ber-PIN</strong> — kirim file tanpa kabel</li>
+        <li>Timer, Pomodoro, dan stopwatch <span class="fbadge">1.0</span></li>
+        <li>Kalender + daftar to-do harian</li>
+        <li>Penanda hari libur Indonesia</li>
       </ul>
     </article>
     <article class="group">
-      <h3>🔔 Notifikasi &amp; status</h3>
+      <h3>🌦 Hari ini &amp; widget</h3>
       <ul>
-        <li>Status CPU, RAM, dan baterai sekilas</li>
-        <li>Jam dan status Wi-Fi di kapsul dock</li>
-        <li>Notifikasi internal Swaland yang tidak berisik</li>
-        <li>Pemeriksa pembaruan bawaan</li>
+        <li>Cuaca hari ini + peluang hujan <span class="fbadge">1.0</span></li>
+        <li>Jam dunia (world clock) <span class="fbadge">1.0</span></li>
+        <li>Fase bulan <span class="fbadge">1.0</span></li>
       </ul>
     </article>
     <article class="group">
-      <h3>🤖 Robot &amp; tampilan</h3>
+      <h3>🗂 File, tangkapan &amp; clipboard</h3>
       <ul>
-        <li>Swa, robot maskot yang menemani harimu</li>
-        <li>Skala island 75–130%, pas untuk resolusi apa pun</li>
-        <li>Multi-monitor dengan deteksi resolusi otomatis</li>
-        <li>Dock opsional + bahasa Indonesia &amp; English</li>
+        <li>Shelf file — parkir file sebentar, ambil lagi nanti <span class="fbadge">1.0</span></li>
+        <li>Screenshot cepat dari kapsul</li>
+        <li>OCR: ambil teks dari gambar <span class="fbadge">1.0</span></li>
+        <li>Riwayat clipboard + kode OTP siap tempel</li>
+        <li class="star"><strong>Sambung HP via QR + PIN</strong> — kirim file tanpa kabel</li>
+      </ul>
+    </article>
+    <article class="group">
+      <h3>🔔 Status &amp; dock</h3>
+      <ul>
+        <li>Status CPU, RAM, dan baterai sekilas <span class="fbadge">1.0</span></li>
+        <li>Dock opsional dengan ikon membesar saat diarahkan</li>
+        <li>Kapsul status: jam, baterai, dan Wi-Fi</li>
+        <li>Notifikasi internal yang tidak berisik + pemeriksa pembaruan</li>
+      </ul>
+    </article>
+    <article class="group">
+      <h3>🤖 Swa, tema &amp; bahasa</h3>
+      <ul>
+        <li>Swa, robot maskot yang menemani harimu <span class="fbadge">1.0</span></li>
+        <li>Pilihan tema, oranye Swaland jadi bawaan</li>
+        <li>Skala island 75–130%, multi-monitor, deteksi resolusi</li>
+        <li>Bahasa Indonesia &amp; English</li>
       </ul>
     </article>
     <article class="group highlight">
       <h3>⚡ Ringan di semua PC</h3>
       <ul>
-        <li class="star"><strong>Mode Game</strong> — layar penuh? Swaland minggir sendiri</li>
+        <li class="star"><strong>Mode Game</strong> — layar penuh? Swaland minggir sendiri <span class="fbadge">1.0</span></li>
         <li class="star"><strong>Mode Hemat</strong> — polling adaptif, animasi dikurangi</li>
         <li>Nyaman di PC/laptop Windows 10/11 kelas mana pun</li>
         <li>Tanpa akun, tanpa iklan, tanpa telemetri</li>
+      </ul>
+    </article>
+    <article class="group">
+      <h3>✨ Pintar, menyusul</h3>
+      <ul>
+        <li><strong>Ask Swa</strong> — tanya AI dari kapsul, memakai API key milikmu sendiri <span class="fbadge">1.0</span></li>
+        <li>Terjemahan teks cepat (translate) <span class="fbadge soon">Segera</span></li>
+        <li>Hitung cepat (quick math) tanpa membuka kalkulator <span class="fbadge">1.0</span></li>
       </ul>
     </article>
   </div>
 </section>
 
 <!-- ============ KEUNGGULAN ============ -->
-<section id="unggul" class="section reveal">
-  <h2>Bukan sekadar kapsul cantik</h2>
-  <p class="lead">Island biasa berhenti di tampilan. Swaland dirancang untuk benar-benar dipakai setiap hari — termasuk saat kamu main game atau memakai laptop kelas hemat.</p>
+<section id="upgrade" class="section reveal">
+  <h2>Upgrade yang <span class="accent">terasa tiap hari</span></h2>
+  <p class="lead">Kapsul cantik saja tidak cukup. Swaland dirancang untuk benar-benar dipakai setiap hari — termasuk saat kamu main game atau memakai laptop kelas hemat.</p>
   <div class="cards">
     <article class="card">
-      <div class="card-ico" aria-hidden="true">🎮</div>
+      <div class="card-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11" r=".6" fill="currentColor"/><circle cx="18.5" cy="13.5" r=".6" fill="currentColor"/></svg></div>
       <h3>Mode Game</h3>
       <p>Begitu aplikasi layar penuh jalan, Swaland menyingkir dan berhenti membebani CPU. FPS-mu utuh, fokusmu tidak diganggu kapsul melayang.</p>
     </article>
     <article class="card">
-      <div class="card-ico" aria-hidden="true">🍃</div>
+      <div class="card-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 10 11 4 20 4c0 9-5 15-14 15"/><path d="M5 19c3-6 7-9 11-11"/></svg></div>
       <h3>Mode Hemat</h3>
       <p>Polling status jadi adaptif dan animasi dikurangi. Hasilnya: tetap responsif di PC/laptop spek rendah dan baterai lebih awet.</p>
     </article>
     <article class="card">
-      <div class="card-ico" aria-hidden="true">🎤</div>
+      <div class="card-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
       <h3>Lirik yang ikut bernyanyi</h3>
       <p>Lirik sinkron dari LRCLIB berjalan baris demi baris mengikuti lagu — karaoke kecil di atas layar, tanpa membuka aplikasi lain.</p>
     </article>
     <article class="card">
-      <div class="card-ico" aria-hidden="true">📿</div>
+      <div class="card-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-dasharray="2.5 3.2"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></div>
       <h3>Dzikir &amp; sholat, offline</h3>
       <p>Penghitung dzikir plus jadwal dan hitung mundur sholat kriteria Kemenag, dihitung lokal. Tidak ada internet pun tetap jalan.</p>
     </article>
     <article class="card">
-      <div class="card-ico" aria-hidden="true">📱</div>
-      <h3>HP ke PC, cukup PIN</h3>
-      <p>Sambungkan HP dengan PIN sekali pakai, lalu kirim file langsung ke kapsul. Tanpa kabel, tanpa akun, tanpa unggah ke cloud orang.</p>
+      <div class="card-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+      <h3>HP ke PC, QR + PIN</h3>
+      <p>Pindai QR, masukkan PIN sekali pakai, lalu kirim file langsung ke kapsul. Tanpa kabel, tanpa akun, tanpa unggah ke cloud orang.</p>
     </article>
     <article class="card">
-      <div class="card-ico" aria-hidden="true">🔒</div>
+      <div class="card-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
       <h3>Privat sejak awal</h3>
       <p>Semua data utama tinggal di perangkatmu. Tidak ada akun, iklan, atau telemetri yang mengintip kebiasaanmu.</p>
     </article>
@@ -298,6 +330,7 @@
     <div class="compare-row" role="row"><span role="cell">Di laptop kelas hemat</span><span role="cell">Animasi berat, baterai boros</span><span role="cell">Mode Hemat adaptif</span></div>
     <div class="compare-row" role="row"><span role="cell">Musik</span><span role="cell">Judul lagu saja</span><span role="cell">+ lirik sinkron LRCLIB</span></div>
     <div class="compare-row" role="row"><span role="cell">Ibadah</span><span role="cell">Tidak ada</span><span role="cell">Sholat offline + dzikir</span></div>
+    <div class="compare-row" role="row"><span role="cell">Sehari-hari</span><span role="cell">Buka aplikasi satu-satu</span><span role="cell">Kalender, to-do, cuaca, clipboard + OTP di kapsul</span></div>
     <div class="compare-row" role="row"><span role="cell">Akun &amp; iklan</span><span role="cell">Sering diminta</span><span role="cell">Tidak ada, data lokal</span></div>
   </div>
 </section>
@@ -306,7 +339,7 @@
 <section class="section reveal">
   <h2>Pakainya gampang, <span class="accent">tiga langkah saja</span></h2>
   <ol class="steps">
-    <li><strong>1 · Unduh &amp; buka</strong><p>Ambil paket Swaland untuk Windows 10/11 64-bit, ekstrak, lalu jalankan. Tidak perlu daftar akun apa pun.</p></li>
+    <li><strong>1 · Unduh &amp; pasang</strong><p>Pilih Installer yang paling praktis, atau Portable tanpa install. Keduanya untuk Windows 10/11 64-bit, tanpa daftar akun apa pun.</p></li>
     <li><strong>2 · Atur sekali</strong><p>Pilih kota untuk jadwal sholat, skala island yang pas di matamu, dan monitor mana yang mau ditempati.</p></li>
     <li><strong>3 · Lupakan, dia yang kerja</strong><p>Musik, sholat, timer, dan file muncul saat dibutuhkan — dan minggir sendiri saat kamu main game.</p></li>
   </ol>
@@ -314,35 +347,50 @@
 
 <!-- ============ PRIVASI ============ -->
 <section id="privasi" class="section privacy reveal">
-  <h2>🔒 Privasi: datamu, <span class="accent">di perangkatmu</span></h2>
+  <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Privasi: datamu, <span class="accent">di perangkatmu</span></h2>
   <p class="lead">Swaland tidak butuh tahu siapa kamu untuk bisa berguna. Ini janji jelasnya:</p>
   <div class="privacy-grid">
     <article><h3>Tanpa akun</h3><p>Tidak ada pendaftaran, tidak ada login, tidak ada profil yang dibuat atas namamu.</p></article>
     <article><h3>Tanpa iklan &amp; telemetri</h3><p>Tidak ada iklan, tidak ada pelacak, tidak ada laporan perilaku yang dikirim diam-diam.</p></article>
     <article><h3>Data utama lokal</h3><p>Pengaturan, shelf, clipboard, dan hitungan dzikirmu disimpan di PC-mu sendiri.</p></article>
-    <article><h3>Online hanya saat perlu</h3><p>Lirik diambil dari LRCLIB dan pembaruan dicek saat kamu mengizinkannya — selebihnya, termasuk jadwal sholat, jalan offline.</p></article>
+    <article><h3>Online hanya saat perlu</h3><p>Lirik diambil dari LRCLIB, cuaca diambil saat ditampilkan, dan pembaruan dicek saat kamu mengizinkannya — selebihnya, termasuk jadwal sholat, jalan offline.</p></article>
+    <article><h3>Ask Swa pakai kuncimu</h3><p>Fitur AI yang menyusul dirancang memakai API key milikmu sendiri, bukan akun titipan — kamu yang pegang kendali dan biayanya.</p></article>
   </div>
 </section>
 
 <!-- ============ UNDUH ============ -->
 <section id="unduh" class="section reveal">
   <h2>Unduh Swaland 1.0</h2>
-  <div class="download-card">
-    <img src="assets/logo.svg" alt="Logo Swaland" width="96" height="96">
-    <div>
-      <h3>Windows 10 / 11 · 64-bit</h3>
+  <p class="lead">Dua pilihan, isi sama. Ambil yang paling cocok dengan caramu memakai PC.</p>
+  <div class="dl-grid">
+    <article class="dl-card dl-main">
+      <span class="logo-tile"><img src="assets/logo-mark.svg" alt="" width="44" height="36"></span>
+      <p class="dl-tag">Paling praktis</p>
+      <h3>Installer</h3>
       <ul class="dl-list">
-        <li>Gratis, tanpa akun, tanpa iklan</li>
+        <li>Pasang sekali, Swaland siap jalan tiap PC menyala</li>
+        <li>Cara termudah untuk kebanyakan pengguna</li>
         <li>Ukuran paket: lihat paket rilis</li>
-        <li>Butuh runtime .NET sesuai catatan di paket rilis</li>
       </ul>
-      <a class="btn btn-big" href="https://github.com/frhnkrnwn/swaland/releases" target="_blank" rel="noopener" aria-describedby="dlNote">⬇ Unduh Swaland</a>
-      <p class="hint" id="dlNote">Halaman rilis resmi di GitHub — rilis pertama menyusul bila aset ZIP-nya belum tersedia di sana.</p>
-    </div>
+      <a class="btn btn-big btn-dark" href="https://github.com/frhnkrnwn/swaland/releases" target="_blank" rel="noopener">⬇ Unduh Installer</a>
+      <p class="hint-dark">Muncul peringatan SmartScreen? Klik <strong>More info</strong>, lalu <strong>Run anyway</strong> — wajar untuk aplikasi baru dari pengembang independen.</p>
+    </article>
+    <article class="dl-card">
+      <span class="logo-tile"><img src="assets/logo-mark.svg" alt="" width="44" height="36"></span>
+      <p class="dl-tag dl-tag-silver">Tanpa install</p>
+      <h3>Portable</h3>
+      <ul class="dl-list">
+        <li>Ekstrak lalu jalankan, tanpa proses pemasangan</li>
+        <li>Enak dicoba dulu atau dibawa di folder mana pun</li>
+        <li>Ukuran paket: lihat paket rilis</li>
+      </ul>
+      <a class="btn btn-big" href="https://github.com/frhnkrnwn/swaland/releases" target="_blank" rel="noopener">⬇ Unduh Portable</a>
+      <p class="hint">Menghapusnya cukup tutup Swaland lalu hapus foldernya.</p>
+    </article>
   </div>
   <div class="note">
-    <h3>Windows menampilkan peringatan SmartScreen?</h3>
-    <p>Itu wajar untuk aplikasi baru dari pengembang independen. Klik <strong>More info</strong>, lalu <strong>Run anyway</strong> untuk melanjutkan. Pastikan paketnya kamu ambil dari tautan resmi di halaman ini.</p>
+    <h3>Syarat &amp; catatan jujur</h3>
+    <p>Windows 10 versi 2004 ke atas atau Windows 11, 64-bit. Bila paket rilis membutuhkannya, pasang juga <strong>.NET 8 Desktop Runtime</strong> — keterangan pastinya ada di catatan tiap rilis. Keduanya gratis, tanpa akun, tanpa iklan. Rilis pertama menyusul bila asetnya belum tersedia di halaman rilis resmi GitHub; pastikan kamu mengambil paket hanya dari tautan di halaman ini.</p>
   </div>
 </section>
 
@@ -357,7 +405,10 @@
     <div class="faq-item"><button aria-expanded="false">Mengganggu saat main game?</button><div class="faq-body" hidden><p>Tidak. Mode Game membuat Swaland minggir otomatis saat aplikasi layar penuh berjalan dan mengurangi beban CPU, jadi permainanmu tidak diganggu kapsul melayang.</p></div></div>
     <div class="faq-item"><button aria-expanded="false">Laptop spek rendah kuat?</button><div class="faq-body" hidden><p>Kuat. Mode Hemat membuat polling adaptif dan animasi dikurangi, dan skala island bisa diatur 75–130%. Swaland dirancang ringan untuk Windows 10/11 di PC/laptop kelas mana pun.</p></div></div>
     <div class="faq-item"><button aria-expanded="false">Notifikasi aplikasi lain muncul juga?</button><div class="faq-body" hidden><p>Jujur saja: yang muncul adalah notifikasi internal Swaland (misalnya pengingat sholat dan timer selesai), bukan notifikasi dari semua aplikasi lain.</p></div></div>
-    <div class="faq-item"><button aria-expanded="false">Bagaimana cara update dan menghapus?</button><div class="faq-body" hidden><p>Swaland punya pemeriksa pembaruan bawaan yang memberi tahu bila versi baru rilis. Untuk menghapus, tutup Swaland lalu hapus folder aplikasinya — tidak ada sisa yang tertinggal di sistem.</p></div></div>
+    <div class="faq-item"><button aria-expanded="false">Installer atau Portable, pilih yang mana?</button><div class="faq-body" hidden><p>Installer paling praktis untuk pemakaian harian. Portable cocok bila kamu mau mencoba dulu tanpa memasang apa pun — ekstrak, jalankan, selesai. Isi fiturnya sama.</p></div></div>
+    <div class="faq-item"><button aria-expanded="false">Swaland open-source?</button><div class="faq-body" hidden><p>Swaland gratis dipakai untuk semua pengguna Windows, dengan lisensi proprietary — jadi bukan open-source. Halaman rilis dan unduhannya tetap terbuka untuk umum di GitHub.</p></div></div>
+    <div class="faq-item"><button aria-expanded="false">Fitur bertanda “Segera” itu apa?</button><div class="faq-body" hidden><p>Itu peta jalan kami: terjemahan teks cepat menyusul lewat pembaruan. Yang bertanda 1.0 sudah ada di rilis pertama, termasuk Ask Swa, OCR, jam dunia, fase bulan, hitung cepat, dan arah kiblat.</p></div></div>
+    <div class="faq-item"><button aria-expanded="false">Bagaimana cara update dan menghapus?</button><div class="faq-body" hidden><p>Swaland punya pemeriksa pembaruan bawaan yang memberi tahu bila versi baru rilis. Versi Installer dihapus lewat pengaturan aplikasi Windows; versi Portable cukup ditutup lalu foldernya dihapus.</p></div></div>
   </div>
 </section>
 
@@ -367,20 +418,22 @@
   <article class="changelog">
     <h3>v1.0 — Rilis pertama</h3>
     <ul>
-      <li>Island interaktif: musik + lirik sinkron LRCLIB, sholat offline kriteria Kemenag, timer/Pomodoro, shelf file, clipboard.</li>
+      <li>Island interaktif: musik + lirik sinkron LRCLIB, sholat offline kriteria Kemenag + adzan + dzikir, timer/Pomodoro/stopwatch, shelf file.</li>
       <li>Mode Game (minggir saat layar penuh) dan Mode Hemat (polling adaptif, animasi dikurangi).</li>
-      <li>Penghitung dzikir, transfer dari HP ber-PIN, status CPU/RAM/baterai, dock opsional.</li>
-      <li>Multi-monitor, deteksi resolusi, skala 75–130%, bahasa Indonesia &amp; English, robot Swa.</li>
+      <li>Sambung HP via QR + PIN, status CPU/RAM/baterai, dock + kapsul status.</li>
+      <li>Kalender, to-do, hari libur, cuaca + hujan, screenshot, clipboard + OTP.</li>
+      <li>Multi-monitor, deteksi resolusi, skala 75–130%, tema, bahasa Indonesia &amp; English, robot Swa.</li>
+      <li>Menyusul (Segera): terjemahan teks cepat.</li>
     </ul>
   </article>
 </section>
 </main>
 
 <footer>
-  <img src="assets/logo.svg" alt="" width="40" height="40">
-  <p><strong>Swaland</strong> oleh Farhan · Swadaya</p>
-  <p class="fine">Gratis dan terbuka dengan lisensi MIT. Dibuat untuk semua pengguna Windows 10/11.</p>
-  <p class="fine"><a href="https://github.com/frhnkrnwn/swaland" target="_blank" rel="noopener">github.com/frhnkrnwn/swaland</a></p>
+  <span class="logo-tile logo-tile-footer"><img src="assets/logo-mark.svg" alt="Logo Swaland" width="52" height="43"></span>
+  <p><strong>Swa<em>land</em></strong> oleh Farhan · Swadaya</p>
+  <p class="fine">Gratis dipakai untuk semua pengguna Windows 10/11, lisensi proprietary (bukan open-source). Datamu tetap lokal di perangkatmu.</p>
+  <p class="fine"><a href="https://github.com/frhnkrnwn/swaland" target="_blank" rel="noopener">★ github.com/frhnkrnwn/swaland</a> · <a href="https://github.com/frhnkrnwn/swaland/releases" target="_blank" rel="noopener">Rilis &amp; unduhan</a></p>
 </footer>
 
 <script src="app.js" defer></script>
