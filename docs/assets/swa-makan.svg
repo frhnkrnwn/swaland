@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 112" role="img" aria-label="Swa, kucing oranye Swaland">
+<defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFA63D"/><stop offset="1" stop-color="#F97300"/></linearGradient></defs>
+<path d="M92 88 Q112 84 108 58" fill="none" stroke="#F97300" stroke-width="10" stroke-linecap="round"/>
+<path d="M30 34 L24 10 L50 22 Z" fill="url(#b)"/><path d="M90 34 L96 10 L70 22 Z" fill="url(#b)"/>
+<path d="M32 29 L29 17 L43 23 Z" fill="#FFD9B3"/><path d="M88 29 L91 17 L77 23 Z" fill="#FFD9B3"/>
+<ellipse cx="60" cy="62" rx="40" ry="38" fill="url(#b)"/>
+<ellipse cx="60" cy="84" rx="17" ry="13" fill="#FFC98A" opacity="0.75"/>
+<path d="M24 44 Q60 26 96 44 L96 36 Q60 18 24 36 Z" fill="#23232B"/>
+<line x1="60" y1="24" x2="60" y2="12" stroke="#23232B" stroke-width="4" stroke-linecap="round"/>
+<circle cx="60" cy="9" r="6" fill="#FFB340"/><circle cx="58" cy="7" r="2" fill="#FFE3B3"/>
+<path d="M40 60 Q46 52 52 60" fill="none" stroke="#2B1608" stroke-width="4" stroke-linecap="round"/><path d="M68 60 Q74 52 80 60" fill="none" stroke="#2B1608" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="36" cy="68" rx="6" ry="3.6" fill="#FFB37A" opacity="0.85"/><ellipse cx="84" cy="68" rx="6" ry="3.6" fill="#FFB37A" opacity="0.85"/>
+<path d="M57 64 h6 l-3 3.4 Z" fill="#B34A12"/>
+<path d="M54 67 Q60 76 66 67 Q60 71 54 67Z" fill="#7A2E0E"/>
+<path d="M14 62 L30 64 M15 72 L30 69 M106 62 L90 64 M105 72 L90 69" stroke="#8A4A16" stroke-width="2.4" stroke-linecap="round"/>
+<ellipse cx="42" cy="100" rx="10" ry="6" fill="#F97300"/><ellipse cx="78" cy="100" rx="10" ry="6" fill="#F97300"/>
+
+<ellipse cx="60" cy="96" rx="26" ry="8" fill="#FFFFFF" stroke="#E5E5EA" stroke-width="2"/><ellipse cx="60" cy="94" rx="16" ry="5" fill="#FFD9B3"/><circle cx="54" cy="92" r="4" fill="#FF9F0A"/><circle cx="66" cy="92" r="4" fill="#30D158"/></svg>
