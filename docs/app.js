@@ -288,4 +288,16 @@ if (typeof document !== "undefined") {
     }, { threshold: 0, rootMargin: "0px 0px -40px 0px" });
     revealEls.forEach(function (el) { io.observe(el); });
   }
+
+  var vEl = document.getElementById("versiUnduhan");
+  if (vEl && window.fetch) {
+    fetch("https://api.github.com/repos/frhnkrnwn/swaland/releases")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rel) {
+        if (!rel || !rel.length) return;
+        var total = 0;
+        rel.forEach(function (x) { (x.assets || []).forEach(function (a) { total += a.download_count || 0; }); });
+        vEl.textContent = "Swaland " + rel[0].tag_name + " \u00b7 " + total.toLocaleString("id-ID") + " unduhan \u00b7 Windows 10/11 64-bit";
+      }).catch(function () {});
+  }
 }

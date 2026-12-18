@@ -306,3 +306,21 @@ footer{padding:3rem 1rem 2.2rem}
 @media (max-width:640px){.brand .brand-name{display:inline}}
 @media (max-width:640px){.nav .brand span.brand-name{display:inline}}
 section[id]{scroll-margin-top:84px}
+
+/* ===== Landing v3: hitam pekat, tipografi raksasa dua nada, oranye aksen ===== */
+body{background:#000}
+.glow{background:radial-gradient(closest-side,rgba(255,122,0,.16),transparent 72%)}
+.hero h1{font-size:clamp(2.6rem,7.5vw,5.2rem);max-width:15ch;line-height:1.04}
+.h1-gray{color:#8E8E93}
+.btn{background:#fff;color:#000;box-shadow:0 10px 30px rgba(255,255,255,.14)}
+.btn:hover{box-shadow:0 12px 34px rgba(255,255,255,.2)}
+.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.22)}
+.btn-small{background:#fff;color:#000}
+.stats strong{color:#fff}
+.versi{color:#8E8E93;font-size:.92rem;margin:1rem 0 0;position:relative}
+.bug-fab{position:fixed;right:1rem;bottom:1rem;z-index:45;background:#1C1C1E;color:#fff;
+  border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:.55rem 1.05rem;
+  font-weight:700;font-size:.9rem;text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.55)}
+.bug-fab:hover{border-color:rgba(255,159,10,.7);color:#FFB340}
+.tabs [role="tab"][aria-selected="true"]{background:#fff;color:#000}
+.ctl-main{background:#fff;color:#000}
