@@ -137,6 +137,12 @@ p {
   border: 1px solid rgba(242, 92, 0, 0.22);
 }
 
+.logo-tile img {
+  display: block;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
 /* ============ BUTTONS & EYEBROWS ============ */
 .btn {
   display: inline-flex;
@@ -255,6 +261,9 @@ p {
   font-weight: 800;
   font-size: 1.14rem;
   letter-spacing: -0.02em;
+}
+.brand-name {
+  line-height: 1;
 }
 .brand em {
   font-style: normal;
@@ -1339,6 +1348,8 @@ p {
 .dock-logo img {
   width: 65%;
   height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
 }
 
 /* Horizontal Scroll-Snap Wallpaper Strip */
@@ -1781,6 +1792,12 @@ p {
   gap: 0.55rem;
   color: var(--ink);
 }
+.footer-brand .logo-tile {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 11px;
+}
 .footer-brand em {
   font-style: normal;
   color: var(--orange);
@@ -1811,29 +1828,117 @@ p {
   z-index: 45;
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  background: var(--surface);
+  gap: 0.48rem;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF7EC 100%);
   color: var(--ink);
-  border: 1px solid rgba(242, 92, 0, 0.34);
+  border: 1px solid rgba(242, 92, 0, 0.3);
   border-radius: 999px;
-  padding: 0.55rem 0.95rem;
+  padding: 0.42rem 0.98rem 0.42rem 0.56rem;
   font-weight: 700;
-  font-size: 0.86rem;
+  font-size: 0.88rem;
+  line-height: 1;
   text-decoration: none;
-  box-shadow: 0 10px 26px rgba(180, 72, 0, 0.2);
+  box-shadow:
+    0 10px 26px rgba(180, 72, 0, 0.16),
+    0 2px 6px rgba(32, 25, 19, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
   opacity: 0;
   pointer-events: none;
-  transform: translateY(8px);
-  transition: opacity 0.22s ease, transform 0.22s ease;
+  transform: translate3d(0, 8px, 0);
+  transition: opacity 0.22s ease, transform 0.22s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.22s ease;
+}
+.bug-fab:focus-visible {
+  border-radius: 999px;
 }
 .bug-fab.show {
   opacity: 1;
   pointer-events: auto;
-  transform: none;
+  transform: translate3d(0, 0, 0);
 }
-.bug-fab:hover {
+.bug-fab:hover,
+.bug-fab:focus-visible {
   border-color: var(--orange);
   color: var(--orange);
+}
+.bug-fab.show:hover,
+.bug-fab.show:focus-visible {
+  transform: translate3d(0, -2px, 0);
+  box-shadow:
+    0 14px 30px rgba(242, 92, 0, 0.22),
+    0 3px 8px rgba(32, 25, 19, 0.09),
+    inset 0 1px 0 #FFFFFF;
+}
+.bug-mascot {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  overflow: visible;
+}
+.bug-fab-label {
+  display: inline-block;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.bug-tilt {
+  transform-origin: 20px 22.5px;
+  transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.bug-ant-l {
+  transform-origin: 16.4px 10.5px;
+}
+.bug-ant-r {
+  transform-origin: 23.6px 10.5px;
+}
+@keyframes bug-bob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -2.2px, 0);
+  }
+}
+@keyframes bug-wiggle-l {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-14deg);
+  }
+  60% {
+    transform: rotate(9deg);
+  }
+  82% {
+    transform: rotate(-6deg);
+  }
+}
+@keyframes bug-wiggle-r {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(13deg);
+  }
+  60% {
+    transform: rotate(-10deg);
+  }
+  82% {
+    transform: rotate(6deg);
+  }
+}
+.bug-fab.show .bug-mascot {
+  animation: bug-bob 2.8s ease-in-out infinite;
+}
+.bug-fab:hover .bug-tilt,
+.bug-fab:focus-visible .bug-tilt {
+  transform: rotate(-9deg) scale(1.06);
+}
+.bug-fab:hover .bug-ant-l,
+.bug-fab:focus-visible .bug-ant-l {
+  animation: bug-wiggle-l 0.56s ease-in-out infinite;
+}
+.bug-fab:hover .bug-ant-r,
+.bug-fab:focus-visible .bug-ant-r {
+  animation: bug-wiggle-r 0.56s ease-in-out infinite;
 }
 
 /* ============ RESPONSIVE (920px & 600px / 390px MOBILE) ============ */
@@ -1964,9 +2069,12 @@ p {
     display: none;
   }
   .bug-fab {
-    width: 44px;
-    height: 44px;
+    width: 50px;
+    height: 50px;
+    min-width: 48px;
+    min-height: 48px;
     padding: 0;
+    gap: 0;
     justify-content: center;
   }
 }
@@ -1979,5 +2087,16 @@ p {
     animation-duration: 0.001s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001s !important;
+  }
+  .bug-fab.show .bug-mascot,
+  .bug-fab:hover .bug-ant-l,
+  .bug-fab:focus-visible .bug-ant-l,
+  .bug-fab:hover .bug-ant-r,
+  .bug-fab:focus-visible .bug-ant-r {
+    animation: none !important;
+  }
+  .bug-fab:hover .bug-tilt,
+  .bug-fab:focus-visible .bug-tilt {
+    transform: none;
   }
 }
