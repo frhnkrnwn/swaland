@@ -66,7 +66,7 @@
         </a>
         <a class="btn-outline btn-lg" href="#unduh">Installer &amp; Portable</a>
       </div>
-      <p class="hero-meta" id="versiUnduhan">Rilis publik <strong>v1.0.2-beta.3</strong> · Windows 10/11 64-bit · Auto-update OTA</p>
+      <p class="hero-meta" id="versiUnduhan">Rilis publik <strong>v1.0.3 (beta 4)</strong> · Windows 10/11 64-bit · Auto-update OTA</p>
     </div>
 
     <!-- Live Island Demo: pill with Swa eyes + clock -> hover/tap expands to music panel -->
@@ -132,7 +132,7 @@
               <div class="hp-mini-row">
                 <img src="assets/swa-baterai.svg" alt="" width="40" height="39">
                 <div class="hp-meta">
-                  <strong>RAM ±57 MB · Hover 2,5 ms</strong>
+                  <strong>RAM ±54 MB · Hover 2,1 ms</strong>
                   <small>Mode Game siap · Minggir saat layar penuh</small>
                 </div>
                 <span class="hp-pill-tag">Aman</span>
@@ -317,9 +317,9 @@
   <!-- ============ 3. WALLPAPER STRIP ============ -->
   <section id="wallpaper" class="sec sec-warm">
     <div class="sec-head">
-      <span class="eyebrow eyebrow-soon">Baru di update berikutnya</span>
+      <span class="eyebrow eyebrow-soon">Baru di beta 4</span>
       <h2>Meja kerja segar, <span class="accent">kapsul makin nyatu.</span></h2>
-      <p class="sec-lead">Galeri wallpaper kurasi &amp; live wallpaper halus bakal hadir di update berikutnya. Klik kartu di bawah buat tes tampilannya di belakang kapsul dan dock.</p>
+      <p class="sec-lead">Galeri 19 wallpaper kurasi &amp; live wallpaper halus sudah hadir langsung di Swaland. Klik kartu di bawah buat tes tampilannya di belakang kapsul dan dock.</p>
     </div>
 
     <div class="wp-preview" id="wpPreview" data-wp="rio">
@@ -339,7 +339,49 @@
       <!-- Mini glass/black dock mock -->
       <div class="wp-dock-wrap">
         <div class="dock" id="dock" aria-label="Contoh dock kaca Swaland">
-          <button class="dock-icon dock-logo" type="button" aria-label="Swaland"><img src="assets/logo-mark.svg" alt="" width="24" height="24"></button>
+          <button class="dock-icon dock-logo" type="button" aria-label="Swaland">
+            <svg viewBox="0 0 96 96" width="40" height="40" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="dockB-sBlack" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#45454E"/>
+                  <stop offset="1" stop-color="#0A0A0C"/>
+                </linearGradient>
+                <linearGradient id="dockB-sOrange" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#FFB340"/>
+                  <stop offset="0.55" stop-color="#FF7A00"/>
+                  <stop offset="1" stop-color="#F25C00"/>
+                </linearGradient>
+                <linearGradient id="dockB-sqCream" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#FFFDF9"/>
+                  <stop offset="1" stop-color="#FFEED6"/>
+                </linearGradient>
+                <linearGradient id="dockB-swaEar" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#FFB340"/>
+                  <stop offset="1" stop-color="#F25C00"/>
+                </linearGradient>
+                <radialGradient id="dockB-swaOrb" cx="35%" cy="30%" r="68%">
+                  <stop offset="0" stop-color="#FFF0CC"/>
+                  <stop offset="0.45" stop-color="#FF9F1C"/>
+                  <stop offset="1" stop-color="#EA5400"/>
+                </radialGradient>
+              </defs>
+              <path d="M18 6 L22.6 -7.4 Q23.5 -9.3 25.2 -7.9 L35.5 6 Z" fill="url(#dockB-swaEar)" stroke="#D94E00" stroke-width="0.9" stroke-linejoin="round"/>
+              <path d="M21.4 2.2 L23.9 -4.5 L30.4 2.2 Z" fill="#FFE1BA"/>
+              <path d="M78 6 L73.4 -7.4 Q72.5 -9.3 70.8 -7.9 L60.5 6 Z" fill="url(#dockB-swaEar)" stroke="#D94E00" stroke-width="0.9" stroke-linejoin="round"/>
+              <path d="M74.6 2.2 L72.1 -4.5 L65.6 2.2 Z" fill="#FFE1BA"/>
+              <line x1="48" y1="3" x2="48" y2="-5.8" stroke="#D2D2DC" stroke-width="3.2" stroke-linecap="round"/>
+              <circle cx="48" cy="-8.6" r="4.5" fill="url(#dockB-swaOrb)" stroke="#C94700" stroke-width="0.8"/>
+              <circle cx="46.6" cy="-10.0" r="1.45" fill="#FFF7E6"/>
+              <rect x="0" y="0" width="96" height="96" rx="22" fill="url(#dockB-sqCream)"/>
+              <rect x="0.6" y="0.6" width="94.8" height="94.8" rx="21.4" fill="none" stroke="rgba(242,92,0,0.28)" stroke-width="1.2"/>
+              <g transform="translate(17,17) scale(0.13191489)">
+                <g transform="translate(-117,454) scale(0.1,-0.1)">
+                  <path d="M4178 4183 l-3 -188 -600 -5 c-597 -5 -600 -5 -665 -28 -97 -35 -171 -78 -247 -142 -111 -94 -865 -868 -900 -924 -82 -131 -83 -308 -2 -442 21 -34 173 -193 423 -442 537 -535 460 -501 1146 -502 245 0 449 0 455 0 5 0 -212 219 -482 487 -556 552 -538 530 -538 673 0 64 5 95 20 125 24 49 252 285 314 324 94 59 110 61 618 61 l463 0 0 -190 c0 -133 3 -190 11 -190 6 0 70 49 143 109 72 60 213 176 312 258 358 293 504 415 504 422 0 5 -28 30 -62 57 -35 26 -115 91 -178 143 -204 171 -715 581 -722 581 -4 0 -9 -84 -10 -187z" fill="url(#dockB-sBlack)"/>
+                  <path d="M3274 2498 c-4 -7 76 -93 212 -226 567 -555 754 -746 776 -791 32 -66 32 -186 -2 -256 -32 -68 -266 -303 -335 -338 -89 -44 -129 -47 -604 -47 l-448 0 -6 107 c-4 58 -7 141 -7 184 0 43 -4 80 -9 84 -5 3 -65 -41 -133 -97 -69 -57 -182 -150 -253 -208 -70 -58 -196 -161 -279 -230 -83 -69 -181 -150 -218 -179 -38 -29 -68 -57 -68 -62 0 -11 51 -57 160 -145 175 -140 340 -275 345 -284 4 -6 99 -10 231 -10 183 0 228 3 240 14 12 13 99 15 567 14 597 0 624 2 757 55 149 60 169 78 775 697 193 197 299 312 317 346 77 143 76 308 -2 437 -21 35 -176 200 -424 449 -353 357 -398 398 -462 431 -124 63 -160 67 -669 67 -334 0 -456 -3 -461 -12z" fill="url(#dockB-sOrange)"/>
+                </g>
+              </g>
+            </svg>
+          </button>
           <button class="dock-icon" style="--c1:#5AC8FA;--c2:#0A84FF" type="button" aria-label="Browser"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></button>
           <button class="dock-icon" style="--c1:#FF6482;--c2:#FF2D55" type="button" aria-label="Musik"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></button>
           <button class="dock-icon" style="--c1:#FFD60A;--c2:#FF9F0A" type="button" aria-label="Folder"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button>
@@ -384,7 +426,7 @@
       </button>
     </div>
 
-    <p class="wp-attrib">Kredit foto: <em>Rio Sunset</em> (CC0, Wilfredo Rodriguez) · <em>Ring Nebula</em> (Domain Publik, NASA) · <em>Utah Dunes</em> (Domain Publik, BLM) · <em>Sunset Sailboats</em> (CC0, Julian Lupyan) · <em>Milky Way</em> (Domain Publik, NASA/JPL-Caltech/UCLA). Fitur galeri &amp; live wallpaper hadir di update berikutnya.</p>
+    <p class="wp-attrib">Kredit foto: <em>Rio Sunset</em> (CC0, Wilfredo Rodriguez) · <em>Ring Nebula</em> (Domain Publik, NASA) · <em>Utah Dunes</em> (Domain Publik, BLM) · <em>Sunset Sailboats</em> (CC0, Julian Lupyan) · <em>Milky Way</em> (Domain Publik, NASA/JPL-Caltech/UCLA). Galeri &amp; live wallpaper sudah ada di beta 4.</p>
   </section>
 
   <!-- ============ 4. PENGINGAT & KOSTUM SWA ============ -->
@@ -476,11 +518,11 @@
         <h2>Irit memori, <span class="accent">data tetap di PC.</span></h2>
         <div class="stat-pills">
           <div class="stat-box">
-            <strong>Ringan, ±57 MB</strong>
+            <strong>Ringan, ±54 MB</strong>
             <span>RAM saat diam (terukur CI)</span>
           </div>
           <div class="stat-box">
-            <strong>2,5 ms</strong>
+            <strong>2,1 ms</strong>
             <span>Respons hover kapsul</span>
           </div>
         </div>
@@ -508,7 +550,7 @@
             <span class="step-num" aria-hidden="true">1</span>
             <div>
               <strong>Unduh sesuai selera</strong>
-              <p>Pilih <em>Installer</em> (±5,9 MB) biar otomatis jalan tiap Windows nyala, atau <em>Portable</em> (±6,9 MB) kalau mau langsung klik tanpa install.</p>
+              <p>Pilih <em>Installer</em> (±9,5 MB) biar otomatis jalan tiap Windows nyala, atau <em>Portable</em> (±10,5 MB) kalau mau langsung klik tanpa install.</p>
             </div>
           </li>
           <li>
@@ -543,7 +585,7 @@
           </div>
           <div class="faq-item">
             <button type="button" aria-expanded="false">Berat nggak di laptop, atau ganggu pas main game?</button>
-            <div class="faq-body" hidden><p>Nggak. Saat diam konsumsinya ringan, ±57 MB RAM dengan respons hover 2,5 ms. Waktu kamu buka game atau video layar penuh, kapsul otomatis minggir sendiri.</p></div>
+            <div class="faq-body" hidden><p>Nggak. Saat diam konsumsinya ringan, ±54 MB RAM dengan respons hover 2,1 ms. Waktu kamu buka game atau video layar penuh, kapsul otomatis minggir sendiri.</p></div>
           </div>
           <div class="faq-item">
             <button type="button" aria-expanded="false">Data pribadi dan suara dikte saya aman?</button>
@@ -573,21 +615,21 @@
     <!-- Closing Black Download CTA with Swa -->
     <div id="unduh" class="closing-black">
       <img class="closing-swa" src="assets/swa-astronot.svg" alt="Swa memakai helm astronot" width="144" height="139">
-      <span class="closing-tag">v1.0.2-beta.3 · Windows 10/11 (64-bit) · Gratis selamanya</span>
+      <span class="closing-tag">v1.0.3 (beta 4) · Windows 10/11 (64-bit) · Gratis selamanya</span>
       <h2>Siap ditemenin Swa hari ini?</h2>
-      <p class="closing-sub">Pasang sekali, ringan ±57 MB, tanpa akun, dan sudah siap auto-update OTA.</p>
+      <p class="closing-sub">Pasang sekali, ringan ±54 MB, tanpa akun, dan sudah siap auto-update OTA.</p>
 
       <div class="closing-btns">
         <a class="btn btn-lg" href="https://github.com/frhnkrnwn/swaland/releases" target="_blank" rel="noopener">↓ Buka Halaman Unduhan (Releases)</a>
-        <a class="btn-dark-pill" href="https://github.com/frhnkrnwn/swaland/releases/download/v1.0.2-beta.3/Swaland-Setup-1.0.2.exe">Installer .exe (±5,9 MB)</a>
-        <a class="btn-dark-pill" href="https://github.com/frhnkrnwn/swaland/releases/download/v1.0.2-beta.3/Swaland-portable.zip">Portable .zip (±6,9 MB)</a>
+        <a class="btn-dark-pill" href="https://github.com/frhnkrnwn/swaland/releases/download/v1.0.3/Swaland-Setup-1.0.3.exe">Installer .exe (±9,5 MB)</a>
+        <a class="btn-dark-pill" href="https://github.com/frhnkrnwn/swaland/releases/download/v1.0.3/Swaland-portable.zip">Portable .zip (±10,5 MB)</a>
       </div>
 
       <details class="sha-details">
-        <summary>Lihat SHA-256 resmi v1.0.2-beta.3 &amp; catatan .NET 8</summary>
+        <summary>Lihat SHA-256 resmi v1.0.3 (beta 4) &amp; catatan .NET 8</summary>
         <div class="sha-content">
-          <p><strong>Installer (.exe):</strong> <code>f638903a5a3964fcf05ea43de1a948a8ed42be3fc298ba0609e3ea88a4f1d58e</code></p>
-          <p><strong>Portable (.zip):</strong> <code>d7479a3a3671309219c435b563bf62bbfee0f7eb361a4e70f21e9b53b91c3923</code></p>
+          <p><strong>Installer (.exe):</strong> <code>004d3361eb7708eb554491c5fd0fa411b4db07c71231326a16be555df1fc0eeb</code></p>
+          <p><strong>Portable (.zip):</strong> <code>ec97ff48c567dbd0a9e324ca5597f772764fcf1fc2f5aa925e84c9d66d8cd385</code></p>
           <p class="sha-note">Untuk Windows 10 (2004+) atau Windows 11 64-bit. Bila diminta saat pertama buka, pasang .NET 8 Desktop Runtime sesuai petunjuk di halaman rilis.</p>
         </div>
       </details>
@@ -669,7 +711,7 @@
   <p class="footer-links">
     <a href="https://github.com/frhnkrnwn/swaland" target="_blank" rel="noopener">GitHub</a>
     <span aria-hidden="true">·</span>
-    <a href="https://github.com/frhnkrnwn/swaland/releases" target="_blank" rel="noopener">Rilis v1.0.2-beta.3</a>
+    <a href="https://github.com/frhnkrnwn/swaland/releases" target="_blank" rel="noopener">Rilis v1.0.3 (beta 4)</a>
     <span aria-hidden="true">·</span>
     <a href="https://kitabisa.com" target="_blank" rel="noopener">Traktir Kopi</a>
     <span aria-hidden="true">·</span>
