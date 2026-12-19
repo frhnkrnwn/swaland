@@ -1,7 +1,7 @@
 "use strict";
-/* Swaland — demo interaktif + kalkulasi jadwal sholat.
-   Kriteria Kemenag: Subuh 20 derajat, Isya 18 derajat, Ashar faktor bayangan 1,
-   ihtiyath +2 menit (Terbit -2 menit). Dihitung lokal, tanpa internet. */
+/* Swaland — demo interaktif kapsul, sapaan waktu, & jadwal sholat lokal.
+   Kriteria Kemenag RI: Subuh 20°, Isya 18°, Ashar faktor bayangan 1,
+   ihtiyath +2 menit (Terbit -2 menit). Dihitung lokal di perangkat. */
 
 var DEG = Math.PI / 180;
 function fixAngle(a) { a = a % 360; return a < 0 ? a + 360 : a; }
@@ -29,7 +29,6 @@ function hourAngleHours(altitudeDeg, lat, decl) {
   if (cosH < -1 || cosH > 1) return NaN;
   return Math.acos(cosH) / DEG / 15;
 }
-/* Mengembalikan menit-dari-tengah-malam waktu lokal kota untuk tiap waktu sholat. */
 function computePrayerTimes(year, month, day, lat, lon, tzOffset) {
   var jd = julianDay(year, month, day);
   var sun = sunPosition(jd);
@@ -63,225 +62,524 @@ if (typeof module !== "undefined" && module.exports) {
 
 if (typeof document !== "undefined") {
   var $ = function (id) { return document.getElementById(id); };
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  /* ---------- Jam live ---------- */
+  function fmtSec(s) {
+    return Math.floor(s / 60) + ":" + (s % 60 < 10 ? "0" : "") + (s % 60);
+  }
+
+  /* ---------- 1. Sapaan Swa berdasarkan waktu lokal ---------- */
+  function getGreetingByHour(h) {
+    if (h >= 4 && h < 11) return "Selamat pagi! Swa udah siap nemenin kerjaanmu.";
+    if (h >= 11 && h < 15) return "Selamat siang! Jangan lupa minum air sebentar ya.";
+    if (h >= 15 && h < 18) return "Selamat sore! Dikit lagi beres, Swa temenin di atas layar.";
+    return "Selamat malam! Lembur santai bareng Swa yuk.";
+  }
+
+  var greetingEl = $("timeGreeting");
+  if (greetingEl) {
+    greetingEl.textContent = getGreetingByHour(new Date().getHours());
+  }
+
+  var swaReplies = [
+    null,
+    "Meong! Aku nongkrong tenang di atas layar, nggak bakal ganggu FPS.",
+    "Haus nggak? Jangan keasyikan ngetik sampai lupa minum ya.",
+    "Kalau butuh timer atau jadwal sholat, tinggal arahin kursor ke atas!"
+  ];
+  var swaReplyIdx = 0;
+  var heroSwaBtn = $("heroSwaBtn");
+  var heroSwaImg = $("heroSwa");
+  if (heroSwaBtn && heroSwaImg) {
+    heroSwaBtn.addEventListener("click", function () {
+      heroSwaImg.classList.remove("lompat");
+      void heroSwaImg.offsetWidth;
+      heroSwaImg.classList.add("lompat");
+      swaReplyIdx = (swaReplyIdx + 1) % swaReplies.length;
+      greetingEl.textContent = swaReplies[swaReplyIdx] || getGreetingByHour(new Date().getHours());
+    });
+  }
+
+  /* ---------- 2. Jam live di kapsul hero & preview wallpaper ---------- */
   function tickClock() {
     var now = new Date();
-    var s = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }).replace(".", ":");
-    $("liveClock").textContent = s;
-    $("dockClock").textContent = s;
+    var hh = now.getHours(), mm = now.getMinutes();
+    var s = (hh < 10 ? "0" : "") + hh + ":" + (mm < 10 ? "0" : "") + mm;
+    if ($("heroClock")) $("heroClock").textContent = s;
+    if ($("wpClock")) $("wpClock").textContent = s;
   }
-  tickClock(); setInterval(tickClock, 10000);
+  tickClock();
+  setInterval(tickClock, 10000);
 
-  /* ---------- Island ciut / lebar ---------- */
-  var island = $("island"), toggle = $("islandToggle");
-  toggle.addEventListener("click", function () {
-    var collapsed = island.classList.toggle("collapsed");
-    toggle.setAttribute("aria-expanded", String(!collapsed));
-    $("headSub").textContent = collapsed ? "Klik untuk membuka lagi" : headSubs[currentTab];
+  /* ---------- 3. Data lagu bersama (Hero capsule & Tab Musik) ---------- */
+  var tracks = [
+    {
+      title: "Senja di Kota",
+      artist: "Grup Indie · Lirik sinkron LRCLIB",
+      dur: 188,
+      lyrics: [
+        "“Langit berubah jingga perlahan di ujung jalan…”",
+        "“Kita pulang membawa cerita hari ini…”",
+        "“Lampu kota mulai menyala satu per satu…”",
+        "“Dan lagu kecil ini tetap menemani…”"
+      ]
+    },
+    {
+      title: "Pagi yang Tenang",
+      artist: "Penyanyi Solo · Lirik sinkron LRCLIB",
+      dur: 210,
+      lyrics: [
+        "“Embun masih singgah di ujung daun…”",
+        "“Kopi hangat dan daftar rencana baru…”",
+        "“Langkah pelan, pikiran tetap lapang…”",
+        "“Semua kerjaan beres pada waktunya…”"
+      ]
+    },
+    {
+      title: "Lagu Favoritmu",
+      artist: "Dari Spotify / YouTube / pemutar PC",
+      dur: 204,
+      lyrics: [
+        "“Baris lirik berjalan sinkron di kapsul atas…”",
+        "“Mengikuti irama lagu yang sedang berputar…”",
+        "“Nggak perlu pindah tab buat ikut nyanyi…”",
+        "“Karaoke kecil rapi di layar Windows kamu…”"
+      ]
+    }
+  ];
+
+  /* ---------- 4. HERO LIVE ISLAND DEMO (hover/tap expand + play + lyrics + dots) ---------- */
+  var heroIsland = $("heroIsland");
+  var heroToggle = $("heroPillToggle");
+  var heroPanel = $("heroIslandPanel");
+  var heroStatus = $("heroPillStatus");
+  var heroEq = $("heroPillEq");
+  var heroPinned = false;
+  var heroCloseTimer = null;
+  var hTrackIdx = 0, hElapsed = 68, hPlaying = true;
+
+  function setHeroOpen(open) {
+    if (!heroIsland || !heroPanel || !heroToggle) return;
+    heroIsland.setAttribute("data-open", String(open));
+    heroToggle.setAttribute("aria-expanded", String(open));
+    heroPanel.hidden = !open;
+    heroStatus.textContent = open
+      ? (hPlaying ? "Sedang diputar" : "Dijeda · Ketuk untuk tutup")
+      : "Arahkan kursor / ketuk";
+  }
+
+  function renderHeroMusic() {
+    var tr = tracks[hTrackIdx];
+    if ($("heroTrackTitle")) $("heroTrackTitle").textContent = tr.title;
+    if ($("heroTrackArtist")) $("heroTrackArtist").textContent = tr.artist;
+    if ($("heroProgBar")) $("heroProgBar").style.width = Math.min(100, (hElapsed / tr.dur) * 100) + "%";
+    var line = tr.lyrics[Math.floor(hElapsed / 5) % tr.lyrics.length];
+    if ($("heroLyricLine")) $("heroLyricLine").textContent = "♪ " + line;
+  }
+
+  function setHeroPlaying(on) {
+    hPlaying = on;
+    var btn = $("heroPlayBtn"), ico = $("heroPlayIcon");
+    if (btn) {
+      btn.setAttribute("aria-pressed", String(on));
+      btn.setAttribute("aria-label", on ? "Jeda musik" : "Putar musik");
+    }
+    if (ico) {
+      ico.innerHTML = on
+        ? '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>'
+        : '<path d="M8 5v14l11-7z"/>';
+    }
+    if (heroEq) heroEq.classList.toggle("paused", !on);
+    if (heroIsland && heroIsland.getAttribute("data-open") === "true") {
+      heroStatus.textContent = on ? "Sedang diputar" : "Dijeda";
+    }
+  }
+
+  if (heroIsland && heroToggle) {
+    if (canHover) {
+      heroIsland.addEventListener("mouseenter", function () {
+        clearTimeout(heroCloseTimer);
+        setHeroOpen(true);
+      });
+      heroIsland.addEventListener("mouseleave", function () {
+        if (heroPinned) return;
+        heroCloseTimer = setTimeout(function () { setHeroOpen(false); }, 260);
+      });
+    }
+    heroToggle.addEventListener("click", function () {
+      var isOpen = heroIsland.getAttribute("data-open") === "true";
+      if (isOpen && heroPinned) {
+        heroPinned = false;
+        setHeroOpen(false);
+      } else if (isOpen && !heroPinned && !canHover) {
+        setHeroOpen(false);
+      } else {
+        heroPinned = !isOpen ? true : !heroPinned;
+        setHeroOpen(isOpen ? heroPinned : true);
+      }
+    });
+    heroIsland.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && heroIsland.getAttribute("data-open") === "true") {
+        heroPinned = false;
+        setHeroOpen(false);
+        heroToggle.focus();
+      }
+    });
+  }
+
+  if ($("heroPlayBtn")) {
+    $("heroPlayBtn").addEventListener("click", function () {
+      heroPinned = true;
+      setHeroPlaying(!hPlaying);
+    });
+  }
+  if ($("heroPrevBtn")) {
+    $("heroPrevBtn").addEventListener("click", function () {
+      heroPinned = true;
+      hTrackIdx = (hTrackIdx - 1 + tracks.length) % tracks.length;
+      hElapsed = 0;
+      renderHeroMusic();
+    });
+  }
+  if ($("heroNextBtn")) {
+    $("heroNextBtn").addEventListener("click", function () {
+      heroPinned = true;
+      hTrackIdx = (hTrackIdx + 1) % tracks.length;
+      hElapsed = 0;
+      renderHeroMusic();
+    });
+  }
+
+  var heroDots = Array.prototype.slice.call(document.querySelectorAll(".hdot"));
+  heroDots.forEach(function (dot) {
+    dot.addEventListener("click", function () {
+      heroPinned = true;
+      var target = dot.getAttribute("data-hpage");
+      heroDots.forEach(function (d) {
+        var active = d === dot;
+        d.classList.toggle("active", active);
+        d.setAttribute("aria-pressed", String(active));
+      });
+      ["0", "1", "2"].forEach(function (idx) {
+        var p = $("heroPage" + idx);
+        if (p) p.hidden = idx !== target;
+      });
+    });
   });
 
-  /* ---------- Tab ---------- */
-  var headSubs = {
-    musik: "Sedang diputar", sholat: "Jadwal hari ini",
-    timer: "Sesi fokus", shelf: "File & clipboard"
+  renderHeroMusic();
+
+  /* ---------- 5. SECTION 2: 5-TAB WORK ISLAND ---------- */
+  var tabSubtitles = {
+    musik: "Musik & lirik sinkron",
+    sholat: "Jadwal sholat Kemenag offline",
+    timer: "Pomodoro & pengatur fokus",
+    shelf: "Parkir file sementara",
+    tanya: "Tanya Swa langsung di kapsul"
   };
-  var currentTab = "musik";
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-  function selectTab(name, focus) {
-    currentTab = name;
+
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.wi-tabs [role="tab"]'));
+  function selectTab(name, moveFocus) {
     tabs.forEach(function (t) {
       var on = t.getAttribute("data-tab") === name;
       t.setAttribute("aria-selected", String(on));
       t.tabIndex = on ? 0 : -1;
-      $("panel-" + t.getAttribute("data-tab")).hidden = !on;
-      if (on && focus) t.focus();
+      var panel = $("panel-" + t.getAttribute("data-tab"));
+      if (panel) panel.hidden = !on;
+      if (on && moveFocus) t.focus();
     });
-    if (!island.classList.contains("collapsed")) $("headSub").textContent = headSubs[name];
+    if ($("wiSubtitle")) $("wiSubtitle").textContent = tabSubtitles[name] || "";
   }
-  tabs.forEach(function (t, i) {
-    t.addEventListener("click", function () { selectTab(t.getAttribute("data-tab")); });
+
+  tabs.forEach(function (t, idx) {
+    t.addEventListener("click", function () { selectTab(t.getAttribute("data-tab"), false); });
     t.addEventListener("keydown", function (ev) {
-      var j = null;
-      if (ev.key === "ArrowRight") j = (i + 1) % tabs.length;
-      if (ev.key === "ArrowLeft") j = (i - 1 + tabs.length) % tabs.length;
-      if (j !== null) { ev.preventDefault(); selectTab(tabs[j].getAttribute("data-tab"), true); }
+      var next = null;
+      if (ev.key === "ArrowRight") next = (idx + 1) % tabs.length;
+      if (ev.key === "ArrowLeft") next = (idx - 1 + tabs.length) % tabs.length;
+      if (ev.key === "Home") next = 0;
+      if (ev.key === "End") next = tabs.length - 1;
+      if (next !== null) {
+        ev.preventDefault();
+        selectTab(tabs[next].getAttribute("data-tab"), true);
+      }
     });
   });
 
-  /* ---------- Musik mock ---------- */
-  var tracks = [
-    { title: "Lagu Favoritmu", artist: "Artis Kesayangan · dari pemutar musikmu", dur: 204,
-      lyrics: ["“Baris lirik berjalan sinkron di sini…”", "“Mengikuti irama lagu yang kamu putar…”", "“Tanpa membuka jendela lain…”", "“Karaoke kecil di atas layarmu…”"] },
-    { title: "Senja di Kota", artist: "Grup Indie · dari pemutar musikmu", dur: 187,
-      lyrics: ["“Langit berubah jingga perlahan…”", "“Kita pulang membawa cerita…”", "“Lampu kota mulai menyala…”", "“Dan lagu ini tetap menemani…”"] },
-    { title: "Pagi yang Tenang", artist: "Penyanyi Solo · dari pemutar musikmu", dur: 223,
-      lyrics: ["“Embun masih di ujung daun…”", "“Hari baru mulai menyapa…”", "“Langkah kecil, hati lapang…”", "“Semua akan baik-baik saja…”"] }
-  ];
-  var trackIdx = 0, playing = false, elapsed = 42;
-  function fmtSec(s) { return Math.floor(s / 60) + ":" + (s % 60 < 10 ? "0" : "") + (s % 60); }
-  function renderTrack() {
-    var tr = tracks[trackIdx];
-    document.querySelector(".track-meta strong").textContent = tr.title;
-    document.querySelector(".track-meta small").textContent = tr.artist;
-    $("progBar").style.width = (elapsed / tr.dur * 100) + "%";
-    $("timeNow").textContent = fmtSec(elapsed);
-    document.querySelector(".times span:last-child").textContent = fmtSec(tr.dur);
-    $("lyricLine").textContent = tr.lyrics[Math.floor(elapsed / 6) % tr.lyrics.length];
+  /* Tab 1: Musik */
+  var mIdx = 2, mPlaying = false, mElapsed = 42;
+  function renderWorkMusic() {
+    var tr = tracks[mIdx];
+    if ($("mTitle")) $("mTitle").textContent = tr.title;
+    if ($("mArtist")) $("mArtist").textContent = tr.artist;
+    if ($("mProg")) $("mProg").style.width = Math.min(100, (mElapsed / tr.dur) * 100) + "%";
+    if ($("mNow")) $("mNow").textContent = fmtSec(mElapsed);
+    if ($("mDur")) $("mDur").textContent = fmtSec(tr.dur);
+    if ($("mLyric")) $("mLyric").textContent = tr.lyrics[Math.floor(mElapsed / 5) % tr.lyrics.length];
   }
-  function setPlaying(on) {
-    playing = on;
-    $("btnPlay").textContent = on ? "⏸" : "▶";
-    $("btnPlay").setAttribute("aria-label", on ? "Jeda" : "Putar");
-    $("btnPlay").setAttribute("aria-pressed", String(on));
+  function setWorkPlaying(on) {
+    mPlaying = on;
+    var btn = $("mPlay");
+    if (btn) {
+      btn.textContent = on ? "⏸ Jeda" : "▶ Putar";
+      btn.setAttribute("aria-pressed", String(on));
+    }
+    if ($("mWave")) $("mWave").classList.toggle("playing", on);
   }
-  $("btnPlay").addEventListener("click", function () { setPlaying(!playing); });
-  $("btnNext").addEventListener("click", function () { trackIdx = (trackIdx + 1) % tracks.length; elapsed = 0; renderTrack(); });
-  $("btnPrev").addEventListener("click", function () { trackIdx = (trackIdx - 1 + tracks.length) % tracks.length; elapsed = 0; renderTrack(); });
-  setInterval(function () {
-    if (!playing) return;
-    elapsed += 1;
-    if (elapsed >= tracks[trackIdx].dur) { trackIdx = (trackIdx + 1) % tracks.length; elapsed = 0; }
-    renderTrack();
-  }, 1000);
-  renderTrack();
+  if ($("mPlay")) $("mPlay").addEventListener("click", function () { setWorkPlaying(!mPlaying); });
+  if ($("mPrev")) $("mPrev").addEventListener("click", function () { mIdx = (mIdx - 1 + tracks.length) % tracks.length; mElapsed = 0; renderWorkMusic(); });
+  if ($("mNext")) $("mNext").addEventListener("click", function () { mIdx = (mIdx + 1) % tracks.length; mElapsed = 0; renderWorkMusic(); });
+  renderWorkMusic();
 
-  /* ---------- Sholat: jadwal + hitung mundur ---------- */
+  setInterval(function () {
+    if (hPlaying && heroIsland && heroIsland.getAttribute("data-open") === "true") {
+      hElapsed += 1;
+      if (hElapsed >= tracks[hTrackIdx].dur) {
+        hTrackIdx = (hTrackIdx + 1) % tracks.length;
+        hElapsed = 0;
+      }
+      renderHeroMusic();
+    }
+    if (mPlaying) {
+      mElapsed += 1;
+      if (mElapsed >= tracks[mIdx].dur) {
+        mIdx = (mIdx + 1) % tracks.length;
+        mElapsed = 0;
+      }
+      renderWorkMusic();
+    }
+  }, 1000);
+
+  /* Tab 2: Sholat */
   var cities = {
-    jakarta:  { lat: -6.2088, lon: 106.8456, tz: 7 },
-    bandung:  { lat: -6.9175, lon: 107.6191, tz: 7 },
-    surabaya: { lat: -7.2575, lon: 112.7521, tz: 7 },
-    medan:    { lat: 3.5952,  lon: 98.6722,  tz: 7 },
-    makassar: { lat: -5.1477, lon: 119.4327, tz: 8 },
-    jayapura: { lat: -2.5507, lon: 140.7017, tz: 9 }
+    jakarta:  { lat: -6.2088, lon: 106.8456, tz: 7, label: "Jakarta" },
+    bandung:  { lat: -6.9175, lon: 107.6191, tz: 7, label: "Bandung" },
+    surabaya: { lat: -7.2575, lon: 112.7521, tz: 7, label: "Surabaya" },
+    medan:    { lat: 3.5952,  lon: 98.6722,  tz: 7, label: "Medan" },
+    makassar: { lat: -5.1477, lon: 119.4327, tz: 8, label: "Makassar" },
+    jayapura: { lat: -2.5507, lon: 140.7017, tz: 9, label: "Jayapura" }
   };
   var place = cities.jakarta;
   var order = ["Subuh", "Terbit", "Dzuhur", "Ashar", "Maghrib", "Isya"];
-  var mainOrder = ["Subuh", "Dzuhur", "Ashar", "Maghrib", "Isya"];
-  function cityNow() { return new Date(Date.now() + place.tz * 3600000); }
+  var fardhu = ["Subuh", "Dzuhur", "Ashar", "Maghrib", "Isya"];
+
   function renderSholat() {
-    var n = cityNow();
+    var n = new Date(Date.now() + place.tz * 3600000);
     var today = computePrayerTimes(n.getUTCFullYear(), n.getUTCMonth() + 1, n.getUTCDate(), place.lat, place.lon, place.tz);
     var nowMin = n.getUTCHours() * 60 + n.getUTCMinutes() + n.getUTCSeconds() / 60;
-    var nextName = null, nextMin = null;
-    for (var i = 0; i < mainOrder.length; i++) {
-      if (today[mainOrder[i]] > nowMin) { nextName = mainOrder[i]; nextMin = today[mainOrder[i]]; break; }
+    var nextName = null, nextMin = null, addDay = 0;
+
+    for (var i = 0; i < fardhu.length; i++) {
+      if (today[fardhu[i]] > nowMin) {
+        nextName = fardhu[i];
+        nextMin = today[fardhu[i]];
+        break;
+      }
     }
-    var addDay = 0;
     if (nextName === null) {
       var tmr = new Date(n.getTime() + 86400000);
       var tt = computePrayerTimes(tmr.getUTCFullYear(), tmr.getUTCMonth() + 1, tmr.getUTCDate(), place.lat, place.lon, place.tz);
-      nextName = "Subuh"; nextMin = tt.Subuh; addDay = 1440;
+      nextName = "Subuh";
+      nextMin = tt.Subuh;
+      addDay = 1440;
     }
-    $("nextName").textContent = nextName + (addDay ? " (besok)" : "");
-    $("nextTime").textContent = fmtMinutes(nextMin);
-    var diffSec = Math.max(0, Math.floor((nextMin + addDay - nowMin) * 60));
-    var h = Math.floor(diffSec / 3600), m = Math.floor(diffSec % 3600 / 60), s = diffSec % 60;
-    $("countdown").textContent = (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
-    $("jadwalList").innerHTML = order.map(function (k) {
-      return '<li' + (k === nextName && !addDay ? ' class="next"' : "") + "><small>" + k +
-             "</small><strong>" + fmtMinutes(today[k]) + "</strong></li>";
-    }).join("");
-  }
-  renderSholat(); setInterval(renderSholat, 1000);
-  $("citySel").addEventListener("change", function () {
-    var v = this.value;
-    $("manualRow").hidden = v !== "manual";
-    if (v !== "manual") { place = cities[v]; renderSholat(); }
-  });
-  $("applyManual").addEventListener("click", function () {
-    var lat = parseFloat($("latIn").value), lon = parseFloat($("lonIn").value);
-    if (isNaN(lat) || isNaN(lon) || lat < -90 || lat > 90 || lon < -180 || lon > 180) {
-      $("headSub").textContent = "Lat/lon tidak valid, cek lagi ya";
-      return;
-    }
-    place = { lat: lat, lon: lon, tz: parseInt($("tzSel").value, 10) };
-    renderSholat();
-  });
 
-  /* ---------- Timer / Pomodoro ---------- */
-  var timerTotal = 25 * 60, timerLeft = timerTotal, timerOn = false;
-  function renderTimer() {
-    $("timerFace").textContent = fmtSec(timerLeft);
-    $("timerBar").style.width = ((timerTotal - timerLeft) / timerTotal * 100) + "%";
-    $("timerToggle").textContent = timerOn ? "Jeda" : (timerLeft < timerTotal && timerLeft > 0 ? "Lanjut" : "Mulai fokus");
-    $("timerToggle").setAttribute("aria-pressed", String(timerOn));
+    var timeStr = fmtMinutes(nextMin);
+    if ($("nextName")) $("nextName").textContent = nextName + (addDay ? " (besok)" : "");
+    if ($("nextTime")) $("nextTime").textContent = timeStr;
+
+    var diffSec = Math.max(0, Math.floor((nextMin + addDay - nowMin) * 60));
+    var h = Math.floor(diffSec / 3600), m = Math.floor((diffSec % 3600) / 60), s = diffSec % 60;
+    var cdStr = (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+    if ($("countdown")) $("countdown").textContent = cdStr;
+
+    if ($("heroPrayerSummary")) $("heroPrayerSummary").textContent = nextName + " " + timeStr + " · " + place.label;
+    if ($("heroPrayerCountdown")) $("heroPrayerCountdown").textContent = "-" + (h > 0 ? h + "j " : "") + m + "m";
+
+    if ($("jadwalList")) {
+      $("jadwalList").innerHTML = order.map(function (k) {
+        return '<li' + (k === nextName && !addDay ? ' class="next"' : "") +
+               "><small>" + k + "</small><strong>" + fmtMinutes(today[k]) + "</strong></li>";
+      }).join("");
+    }
   }
-  $("timerToggle").addEventListener("click", function () {
-    if (timerLeft <= 0) timerLeft = timerTotal;
-    timerOn = !timerOn; renderTimer();
-  });
-  $("timerReset").addEventListener("click", function () { timerOn = false; timerLeft = timerTotal; $("timerLabel").textContent = timerTotal === 1500 ? "Fokus Pomodoro" : "Istirahat singkat"; renderTimer(); });
-  $("timerMode").addEventListener("click", function () {
-    timerTotal = timerTotal === 1500 ? 300 : 1500;
-    timerLeft = timerTotal; timerOn = false;
-    this.textContent = timerTotal === 1500 ? "5′" : "25′";
-    $("timerLabel").textContent = timerTotal === 1500 ? "Fokus Pomodoro" : "Istirahat singkat";
-    renderTimer();
-  });
+  renderSholat();
+  setInterval(renderSholat, 1000);
+  if ($("citySel")) {
+    $("citySel").addEventListener("change", function () {
+      if (cities[this.value]) {
+        place = cities[this.value];
+        renderSholat();
+      }
+    });
+  }
+
+  /* Tab 3: Timer (actually counts down) */
+  var presets = [
+    { sec: 1500, label: "Fokus Pomodoro", nextBtn: "Ganti 5 mnt" },
+    { sec: 300,  label: "Istirahat Singkat", nextBtn: "Ganti 15 dtk" },
+    { sec: 15,   label: "Demo Cepat 15 Detik", nextBtn: "Ganti 25 mnt" }
+  ];
+  var presetIdx = 0;
+  var timerTotal = presets[0].sec, timerLeft = timerTotal, timerOn = false;
+
+  function renderTimer() {
+    if ($("timerFace")) $("timerFace").textContent = fmtSec(timerLeft);
+    if ($("timerBar")) $("timerBar").style.width = ((timerTotal - timerLeft) / timerTotal * 100) + "%";
+    var btn = $("timerToggle");
+    if (btn) {
+      btn.textContent = timerOn ? "⏸ Jeda" : (timerLeft < timerTotal && timerLeft > 0 ? "▶ Lanjut" : "Mulai hitung");
+      btn.setAttribute("aria-pressed", String(timerOn));
+    }
+  }
+  if ($("timerToggle")) {
+    $("timerToggle").addEventListener("click", function () {
+      if (timerLeft <= 0) {
+        timerLeft = timerTotal;
+        $("timerLabel").textContent = presets[presetIdx].label;
+      }
+      timerOn = !timerOn;
+      renderTimer();
+    });
+  }
+  if ($("timerReset")) {
+    $("timerReset").addEventListener("click", function () {
+      timerOn = false;
+      timerLeft = timerTotal;
+      $("timerLabel").textContent = presets[presetIdx].label;
+      renderTimer();
+    });
+  }
+  if ($("timerPreset")) {
+    $("timerPreset").addEventListener("click", function () {
+      presetIdx = (presetIdx + 1) % presets.length;
+      timerTotal = presets[presetIdx].sec;
+      timerLeft = timerTotal;
+      timerOn = false;
+      $("timerLabel").textContent = presets[presetIdx].label;
+      this.textContent = presets[presetIdx].nextBtn;
+      renderTimer();
+    });
+  }
   setInterval(function () {
     if (!timerOn) return;
     timerLeft -= 1;
-    if (timerLeft <= 0) { timerLeft = 0; timerOn = false; $("timerLabel").textContent = "Selesai! Kerja bagus"; }
+    if (timerLeft <= 0) {
+      timerLeft = 0;
+      timerOn = false;
+      if ($("timerLabel")) $("timerLabel").textContent = "Selesai! Swa kasih topi pesta.";
+    }
     renderTimer();
   }, 1000);
   renderTimer();
 
-  /* ---------- Shelf / clipboard mock ---------- */
-  var clips = [
-    "“Teks yang kamu salin muncul di sini, siap ditempel lagi.”",
-    "“https://contoh tautan yang baru disalin…”",
-    "“Catatan rapat: kirim laporan sebelum Jumat.”",
-    "“Alamat tujuan pengiriman paket…”"
+  /* Tab 4: Shelf (drag-over state + simulated drop) */
+  var shelfDrop = $("shelfDrop");
+  var shelfPrompt = $("shelfPrompt");
+  var shelfList = $("shelfList");
+  var sampleDrops = [
+    { ext: "ZIP", name: "aset-kampanye-q4.zip", size: "3,4 MB" },
+    { ext: "JPG", name: "bukti-transfer.jpg", size: "420 KB" },
+    { ext: "DOCX", name: "draft-kontrak.docx", size: "185 KB" }
   ];
-  var clipIdx = 0;
-  $("clipBtn").addEventListener("click", function () {
-    clipIdx = (clipIdx + 1) % clips.length;
-    $("clipText").textContent = clips[clipIdx];
+  var sampleIdx = 0;
+
+  function addShelfItem(ext, name, size) {
+    if (!shelfList) return;
+    var li = document.createElement("li");
+    var b = document.createElement("span");
+    b.className = "ext-badge";
+    b.textContent = ext;
+    var fn = document.createElement("span");
+    fn.className = "fname";
+    fn.textContent = name;
+    var sm = document.createElement("small");
+    sm.textContent = size;
+    li.appendChild(b);
+    li.appendChild(fn);
+    li.appendChild(sm);
+    shelfList.insertBefore(li, shelfList.firstChild);
+    while (shelfList.children.length > 4) {
+      shelfList.removeChild(shelfList.lastChild);
+    }
+  }
+
+  if (shelfDrop) {
+    ["dragenter", "dragover"].forEach(function (evName) {
+      shelfDrop.addEventListener(evName, function (ev) {
+        ev.preventDefault();
+        shelfDrop.classList.add("is-dragover");
+        if (shelfPrompt) shelfPrompt.textContent = "Lepas sekarang buat parkir di Shelf!";
+      });
+    });
+    ["dragleave", "dragend"].forEach(function (evName) {
+      shelfDrop.addEventListener(evName, function () {
+        shelfDrop.classList.remove("is-dragover");
+        if (shelfPrompt) shelfPrompt.textContent = "Seret file apa aja ke sini buat parkir sementara";
+      });
+    });
+    shelfDrop.addEventListener("drop", function (ev) {
+      ev.preventDefault();
+      shelfDrop.classList.remove("is-dragover");
+      var files = ev.dataTransfer && ev.dataTransfer.files;
+      if (files && files.length) {
+        var f = files[0];
+        var parts = f.name.split(".");
+        var ext = (parts.length > 1 ? parts.pop() : "FILE").toUpperCase().slice(0, 4);
+        var kb = Math.max(1, Math.round(f.size / 1024));
+        addShelfItem(ext, f.name, kb > 1024 ? (kb / 1024).toFixed(1).replace(".", ",") + " MB" : kb + " KB");
+      } else {
+        var s = sampleDrops[sampleIdx++ % sampleDrops.length];
+        addShelfItem(s.ext, s.name, s.size);
+      }
+      if (shelfPrompt) shelfPrompt.textContent = "Tersimpan sementara di Shelf, siap ditarik keluar!";
+    });
+  }
+
+  if ($("shelfSimBtn") && shelfDrop) {
+    $("shelfSimBtn").addEventListener("click", function () {
+      shelfDrop.classList.add("is-dragover");
+      if (shelfPrompt) shelfPrompt.textContent = "Menarik file ke kapsul… lepas!";
+      setTimeout(function () {
+        shelfDrop.classList.remove("is-dragover");
+        var s = sampleDrops[sampleIdx++ % sampleDrops.length];
+        addShelfItem(s.ext, s.name, s.size);
+        if (shelfPrompt) shelfPrompt.textContent = s.name + " mendarat rapi di Shelf.";
+      }, 420);
+    });
+  }
+
+  /* Tab 5: Tanya Swa canned chat */
+  var cannedQa = [
+    {
+      q: "Ringkasin catatan rapat ini dong, Swa.",
+      a: "Siap! Intinya: rilis tetap Jumat pagi, Farhan cek QA akhir, dan laporan wajib lampirkan screenshot."
+    },
+    {
+      q: "Bahasa Inggris santainya 'kabari kalau sudah sampai' apa?",
+      a: "Bisa pakai: “Let me know once you get there!” atau lebih singkat “Text me when you make it!”"
+    },
+    {
+      q: "Kalau 145 dolar bagi 3 orang jadi berapaan?",
+      a: "Per orang sekitar 48,33 USD — kalau kurs ±Rp16.000 berarti kurang lebih Rp773 ribuan per orang."
+    }
+  ];
+  var promptBtns = Array.prototype.slice.call(document.querySelectorAll(".chat-prompts [data-q]"));
+  promptBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var item = cannedQa[parseInt(btn.getAttribute("data-q"), 10)] || cannedQa[0];
+      promptBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+      if ($("chatQ")) $("chatQ").textContent = item.q;
+      if ($("chatA")) $("chatA").textContent = item.a;
+    });
   });
 
-  /* ---------- Skala island 75–130% ---------- */
-  $("scaleRange").addEventListener("input", function () {
-    var v = parseInt(this.value, 10);
-    $("scaleVal").textContent = v + "%";
-    island.style.width = "min(" + Math.round(520 * v / 100) + "px, 100%)";
-    island.style.fontSize = (v / 100) + "rem";
-  });
-
-  /* Dock magnify + nav sheet + fab: lihat landing-ui.js */
-
-  /* ---------- FAQ accordion ---------- */
+  /* ---------- 6. FAQ Accordion ---------- */
   document.querySelectorAll(".faq-item > button").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var open = btn.getAttribute("aria-expanded") === "true";
       btn.setAttribute("aria-expanded", String(!open));
-      btn.nextElementSibling.hidden = open;
+      if (btn.nextElementSibling) btn.nextElementSibling.hidden = open;
     });
   });
-
-  /* ---------- Animasi muncul saat gulir ---------- */
-  var revealEls = document.querySelectorAll(".reveal");
-  if (reduced || !("IntersectionObserver" in window)) {
-    revealEls.forEach(function (el) { el.classList.add("visible"); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); }
-      });
-    }, { threshold: 0, rootMargin: "0px 0px -40px 0px" });
-    revealEls.forEach(function (el) { io.observe(el); });
-  }
-
-  var vEl = document.getElementById("versiUnduhan");
-  if (vEl && window.fetch) {
-    fetch("https://api.github.com/repos/frhnkrnwn/swaland/releases")
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (rel) {
-        if (!rel || !rel.length) return;
-        var total = 0;
-        rel.forEach(function (x) { (x.assets || []).forEach(function (a) { total += a.download_count || 0; }); });
-        vEl.textContent = "Swaland " + rel[0].tag_name + " \u00b7 " + total.toLocaleString("id-ID") + " unduhan \u00b7 Windows 10/11 64-bit";
-      }).catch(function () {});
-  }
 }

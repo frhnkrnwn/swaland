@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Swaland — Dynamic Island untuk Windows 10/11</title>
-<meta name="description" content="Swaland adalah Dynamic Island lucu untuk Windows 10/11 bareng Swa, kucing oranye yang nemenin harimu: musik dan lirik, pengingat sholat/makan/minum/obat, fokus, dikte offline, screenshot coret, sambung HP. Gratis selamanya, tanpa akun, data lokal.">
+<meta name="description" content="Swaland adalah Dynamic Island untuk Windows 10/11 ditemani Swa, kucing robot oranye di atas layarmu: musik + lirik sinkron, jadwal sholat offline, timer, shelf file, dikte offline, dan pengingat sehat. Gratis selamanya, tanpa akun, data lokal.">
 <meta name="theme-color" content="#FFFBF4">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Swaland — Dynamic Island untuk Windows">
-<meta property="og:description" content="Musik, lirik, sholat, timer, dan file — semua hidup di kapsul kecil di atas layarmu. Gratis, tanpa akun, data lokal.">
+<meta property="og:title" content="Swaland — Dynamic Island untuk Windows 10/11">
+<meta property="og:description" content="Musik + lirik, jadwal sholat offline, timer fokus, shelf file, dan pengingat bareng Swa. Gratis selamanya, data lokal.">
 <meta property="og:url" content="https://frhnkrnwn.github.io/swaland/">
 <meta property="og:image" content="https://frhnkrnwn.github.io/swaland/assets/favicon-512.png">
 <meta property="og:image:width" content="512">
@@ -20,454 +20,601 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip" href="#fitur">Lompat ke fitur</a>
+<a class="skip-link" href="#kapsul">Lompat ke fitur</a>
 
 <div class="nav-wrap">
-<header class="nav">
-  <a class="brand" href="#" aria-label="Swaland, kembali ke atas">
-    <span class="logo-tile"><img src="assets/logo-mark.svg" alt="" width="34" height="28"></span>
-    <span class="brand-name">Swa<em>land</em></span>
-  </a>
-  <nav id="navSheet" aria-label="Navigasi utama">
-    <a href="#fitur">Fitur</a>
-    <a href="#upgrade">Upgrade</a>
-    <a href="#unduh">Unduh</a>
-    <a href="#faq">FAQ</a>
-    <a class="sheet-only" href="https://kitabisa.com" target="_blank" rel="noopener">Traktir kopi</a>
-    <a class="sheet-only" href="https://github.com/frhnkrnwn/swaland" target="_blank" rel="noopener">★ Beri bintang di GitHub</a>
-    <a class="sheet-only" href="https://github.com/frhnkrnwn/swaland/issues/new" target="_blank" rel="noopener">Lapor bug</a>
-  </nav>
-  <a class="btn-star" href="https://kitabisa.com" target="_blank" rel="noopener">Traktir kopi</a>
-  <a class="btn-star" href="https://github.com/frhnkrnwn/swaland" target="_blank" rel="noopener" aria-label="Beri bintang Swaland di GitHub"><span aria-hidden="true">★</span><span class="star-text"> Beri bintang</span></a>
-  <a class="btn btn-small" href="#unduh">↓ Unduh</a>
-  <button class="nav-burger" id="navBurger" type="button" aria-expanded="false" aria-controls="navSheet" aria-label="Buka menu">
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-  </button>
-</header>
+  <header class="nav">
+    <a class="brand" href="#hero" aria-label="Swaland, kembali ke atas">
+      <span class="logo-tile"><img src="assets/logo-mark.svg" alt="" width="28" height="23"></span>
+      <span class="brand-name">Swa<em>land</em></span>
+    </a>
+    <nav id="navSheet" aria-label="Navigasi utama">
+      <a href="#kapsul">Fitur</a>
+      <a href="#wallpaper">Wallpaper</a>
+      <a href="#kostum">Kostum Swa</a>
+      <a href="#mulai">Cara mulai</a>
+      <a href="#faq">FAQ</a>
+      <a class="sheet-only" href="https://kitabisa.com" target="_blank" rel="noopener">Traktir kopi</a>
+      <a class="sheet-only" href="https://github.com/frhnkrnwn/swaland/releases" target="_blank" rel="noopener">Halaman rilis GitHub</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn-outline nav-coffee" href="https://kitabisa.com" target="_blank" rel="noopener">Traktir kopi</a>
+      <a class="btn btn-sm" href="https://github.com/frhnkrnwn/swaland/releases" target="_blank" rel="noopener">↓ Unduh</a>
+      <button class="nav-burger" id="navBurger" type="button" aria-expanded="false" aria-controls="navSheet" aria-label="Buka menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
 </div>
 
 <main>
-<!-- ============ HERO ============ -->
-<section class="hero">
-  <div class="glow" aria-hidden="true"></div>
-  <img class="hero-swa" id="heroSwa" title="Klik Swa" src="assets/swa-senang.svg" alt="Swa, kucing oranye maskot Swaland" width="150" height="140">
-  <p class="badge"><span class="dot" aria-hidden="true"></span>Gratis selamanya · Windows 10/11 · Tanpa akun</p>
-  <h1>Dynamic Island lucu,<br><span class="h1-gray">buat PC Windows</span> <span class="accent">kamu.</span></h1>
-  <p class="sub">Kenalin aku <strong>Swa</strong>, si kecil yang nongkrong di atas layar kamu. Muterin lagu plus liriknya, ngingetin sholat dan minum, nemenin fokus, nyimpen yang kamu copy, sampai ngambil teks dari screenshot. Gratis, tanpa akun, tanpa iklan. Tinggal pakai.</p>
-  <div class="cta">
-    <a class="btn btn-big" href="#unduh">↓ Unduh untuk Windows</a>
-    <a class="btn btn-ghost btn-big" href="#fitur">Lihat fitur</a>
-  </div>
-  <p class="versi" id="versiUnduhan">Swaland beta terbaru · Windows 10/11 64-bit</p>
-  <ul class="stats" aria-label="Ringkasan Swaland">
-    <li><strong>30+</strong><span>fitur &amp; widget satu kapsul</span></li>
-    <li><strong>Gratis</strong><span>semua fitur, tanpa langganan</span></li>
-    <li><strong>Tanpa akun</strong><span>langsung pakai</span></li>
-    <li><strong>Data lokal</strong><span>tanpa iklan &amp; telemetri</span></li>
-  </ul>
+  <!-- ============ 1. HERO + LIVE ISLAND DEMO ============ -->
+  <section id="hero" class="hero">
+    <div class="hero-top">
+      <button class="swa-mascot-btn" id="heroSwaBtn" type="button" aria-label="Sapa Swa, kucing robot oranye maskot Swaland">
+        <img class="hero-swa" id="heroSwa" src="assets/swa-senang.svg" alt="Swa, kucing robot oranye maskot Swaland" width="136" height="131">
+      </button>
+      <p class="greeting-pill" id="timeGreeting">Halo! Aku Swa, teman kecil di atas layarmu.</p>
+      <p class="free-badge"><span class="pulse-dot" aria-hidden="true"></span>Gratis selamanya · Tanpa akun · Windows 10/11</p>
+      <h1>Kapsul kecil yang hidup <span class="h1-muted">di atas layar</span> <span class="accent">Windows kamu.</span></h1>
+      <p class="hero-promise">Ditemani <strong>Swa</strong> buat kontrol musik &amp; lirik, pengingat sholat dan minum, timer fokus, sampai parkir file — muncul pas butuh, otomatis minggir pas main game.</p>
 
-  <figure class="promo-video">
-    <video id="promoVideo" muted loop playsinline preload="none" poster="assets/swaland-promo-poster.jpg?v=20261219e" width="960" height="540" aria-label="Video promo Swaland: Swa nemenin harimu dari pagi sampai malam">
-      <source src="assets/swaland-promo.webm?v=20261219e" type="video/webm">
-      <source src="assets/swaland-promo.mp4?v=20261219e" type="video/mp4">
-    </video>
-    <button class="promo-sound" id="promoSound" type="button" aria-pressed="false">Nyalakan suara</button>
-    <figcaption>Dari pagi sampai malam, Swa nemenin harimu. 54 detik aja.</figcaption>
-  </figure>
+      <div class="hero-cta">
+        <a class="btn btn-lg" href="https://github.com/frhnkrnwn/swaland/releases" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>
+          <span>Unduh untuk Windows</span>
+        </a>
+        <a class="btn-outline btn-lg" href="#unduh">Installer &amp; Portable</a>
+      </div>
+      <p class="hero-meta" id="versiUnduhan">Rilis publik <strong>v1.0.2-beta.3</strong> · Windows 10/11 64-bit · Auto-update OTA</p>
+    </div>
 
-  <!-- Mockup layar + island interaktif -->
-  <div class="stage" id="demo">
-    <div class="screen" role="group" aria-label="Demo interaktif Swaland. Klik tab Musik, Sholat, Timer, atau Shelf untuk mencoba.">
-      <div class="wallpaper" aria-hidden="true"></div>
-      <div class="island-wrap">
-        <div class="island" id="island">
-          <button class="island-head" id="islandToggle" aria-expanded="true" aria-controls="islandBody" title="Klik untuk ciutkan / lebarkan">
-            <span class="swa" aria-hidden="true"><img src="assets/swa.svg" alt="" width="46" height="43"></span>
-            <span class="head-mid">
-              <strong id="headTitle">Swaland</strong>
-              <small id="headSub">Halo, aku Swa</small>
+    <!-- Live Island Demo: pill with Swa eyes + clock -> hover/tap expands to music panel -->
+    <div class="hero-bezel" aria-label="Demo langsung kapsul Swaland">
+      <div class="bezel-bar" aria-hidden="true">
+        <span></span><span>Tepi atas layar Windows</span><span></span>
+      </div>
+      <div class="hero-stage">
+        <div class="hero-island" id="heroIsland" data-open="false">
+          <button class="hero-pill-bar" id="heroPillToggle" type="button" aria-expanded="false" aria-controls="heroIslandPanel">
+            <span class="visor-eyes" aria-hidden="true">
+              <i class="ear ear-l"></i><i class="ear ear-r"></i>
+              <span class="visor-face"><b class="eye"></b><b class="eye"></b></span>
             </span>
-            <span class="head-clock" id="liveClock" aria-label="Jam saat ini">--:--</span>
-            <span class="chev" aria-hidden="true">▾</span>
+            <span class="pill-eq" id="heroPillEq" aria-hidden="true">
+              <i></i><i></i><i></i><i></i>
+            </span>
+            <span class="pill-hint" id="heroPillStatus">Arahkan kursor / ketuk</span>
+            <span class="pill-clock" id="heroClock">--:--</span>
           </button>
 
-          <div class="island-body" id="islandBody">
-            <div class="tabs" role="tablist" aria-label="Tab demo Swaland">
-              <button role="tab" id="tab-musik" aria-controls="panel-musik" aria-selected="true" data-tab="musik">Musik</button>
-              <button role="tab" id="tab-sholat" aria-controls="panel-sholat" aria-selected="false" tabindex="-1" data-tab="sholat">Sholat</button>
-              <button role="tab" id="tab-timer" aria-controls="panel-timer" aria-selected="false" tabindex="-1" data-tab="timer">Timer</button>
-              <button role="tab" id="tab-shelf" aria-controls="panel-shelf" aria-selected="false" tabindex="-1" data-tab="shelf">Shelf</button>
+          <div class="hero-panel" id="heroIslandPanel" hidden>
+            <!-- Page 0: Musik + Lirik (default) -->
+            <div class="hero-page" id="heroPage0">
+              <div class="hp-track">
+                <div class="hp-cover" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                </div>
+                <div class="hp-meta">
+                  <strong id="heroTrackTitle">Senja di Kota</strong>
+                  <small id="heroTrackArtist">Grup Indie · Lirik sinkron LRCLIB</small>
+                </div>
+                <div class="hp-actions">
+                  <button class="hp-ctl" id="heroPrevBtn" type="button" aria-label="Lagu sebelumnya">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+                  </button>
+                  <button class="hp-ctl hp-play" id="heroPlayBtn" type="button" aria-label="Jeda musik" aria-pressed="true">
+                    <svg id="heroPlayIcon" viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+                  </button>
+                  <button class="hp-ctl" id="heroNextBtn" type="button" aria-label="Lagu berikutnya">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="m6 18 8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                  </button>
+                </div>
+              </div>
+              <p class="hp-lyric" id="heroLyricLine">♪ “Langit berubah jingga perlahan di ujung jalan…”</p>
+              <div class="hp-prog" aria-hidden="true"><span id="heroProgBar" style="width:36%"></span></div>
             </div>
 
-            <section class="panel" id="panel-musik" role="tabpanel" aria-labelledby="tab-musik">
-              <div class="track">
-                <div class="cover" aria-hidden="true">♪</div>
-                <div class="track-meta">
-                  <strong>Lagu Favoritmu</strong>
-                  <small>Artis Kesayangan · dari pemutar musikmu</small>
-                  <p class="lyric" id="lyricLine" aria-live="off">“Baris lirik berjalan sinkron di sini…”</p>
+            <!-- Page 1: Sholat & Pengingat -->
+            <div class="hero-page" id="heroPage1" hidden>
+              <div class="hp-mini-row">
+                <img src="assets/swa-sholat.svg" alt="" width="40" height="39">
+                <div class="hp-meta">
+                  <strong id="heroPrayerSummary">Jadwal Sholat Lokal</strong>
+                  <small>Kriteria Kemenag · Jalan tanpa internet</small>
                 </div>
-              <span class="wave" aria-hidden="true"><i style="height:10px"></i><i style="height:18px"></i><i style="height:13px"></i><i style="height:20px"></i><i style="height:11px"></i></span></div>
-              <div class="progress" aria-hidden="true"><span id="progBar"></span></div>
-              <div class="times"><span id="timeNow">0:00</span><span>3:24</span></div>
-              <div class="controls">
-                <button class="ctl" id="btnPrev" aria-label="Lagu sebelumnya">⏮</button>
-                <button class="ctl ctl-main" id="btnPlay" aria-label="Putar" aria-pressed="false">▶</button>
-                <button class="ctl" id="btnNext" aria-label="Lagu berikutnya">⏭</button>
+                <span class="hp-pill-tag" id="heroPrayerCountdown">--:--</span>
               </div>
-              <p class="hint">Liriknya jalan bareng lagumu, baris demi baris.</p>
-            </section>
+            </div>
 
-            <section class="panel" id="panel-sholat" role="tabpanel" aria-labelledby="tab-sholat" hidden>
-              <div class="sholat-top">
-                <div>
-                  <small>Berikutnya</small>
-                  <strong id="nextName">—</strong>
-                  <span id="nextTime">--:--</span>
+            <!-- Page 2: Status Ringan -->
+            <div class="hero-page" id="heroPage2" hidden>
+              <div class="hp-mini-row">
+                <img src="assets/swa-baterai.svg" alt="" width="40" height="39">
+                <div class="hp-meta">
+                  <strong>RAM ±57 MB · Hover 2,5 ms</strong>
+                  <small>Mode Game siap · Minggir saat layar penuh</small>
                 </div>
-                <div class="countdown">
-                  <small>Hitung mundur</small>
-                  <strong id="countdown">--:--:--</strong>
-                </div>
+                <span class="hp-pill-tag">Aman</span>
               </div>
-              <ul class="jadwal" id="jadwalList"></ul>
-              <div class="city-row">
-                <label for="citySel">Kota</label>
-                <select id="citySel">
-                  <option value="jakarta" selected>Jakarta</option>
-                  <option value="bandung">Bandung</option>
-                  <option value="surabaya">Surabaya</option>
-                  <option value="medan">Medan</option>
-                  <option value="makassar">Makassar</option>
-                  <option value="jayapura">Jayapura</option>
-                  <option value="manual">Manual (lat/lon)</option>
-                </select>
-              </div>
-              <div class="manual-row" id="manualRow" hidden>
-                <label>Lat <input id="latIn" type="number" step="0.0001" value="-6.2088"></label>
-                <label>Lon <input id="lonIn" type="number" step="0.0001" value="106.8456"></label>
-                <label>Zona
-                  <select id="tzSel"><option value="7" selected>WIB</option><option value="8">WITA</option><option value="9">WIT</option></select>
-                </label>
-                <button class="mini-btn" id="applyManual" type="button">Terapkan</button>
-              </div>
-              <p class="hint">Dihitung langsung di perangkatmu, kriteria Kemenag (Subuh 20°, Isya 18°) — tanpa internet.</p>
-            </section>
+            </div>
 
-            <section class="panel" id="panel-timer" role="tabpanel" aria-labelledby="tab-timer" hidden>
-              <div class="timer-face">
-                <strong id="timerFace">25:00</strong>
-                <small id="timerLabel">Fokus Pomodoro</small>
-              </div>
-              <div class="progress" aria-hidden="true"><span id="timerBar"></span></div>
-              <div class="controls">
-                <button class="ctl" id="timerReset" aria-label="Ulang timer">↺</button>
-                <button class="ctl ctl-main wide" id="timerToggle" aria-pressed="false">Mulai fokus</button>
-                <button class="ctl" id="timerMode" aria-label="Ganti durasi">5′</button>
-              </div>
-              <p class="hint">Timer dan Pomodoro tetap terlihat sekilas, tanpa mengganggu layar kerjamu.</p>
-            </section>
-
-            <section class="panel" id="panel-shelf" role="tabpanel" aria-labelledby="tab-shelf" hidden>
-              <ul class="shelf" id="shelfList">
-                <li><span class="file-ico" aria-hidden="true">PDF</span>laporan-akhir.pdf</li>
-                <li><span class="file-ico" aria-hidden="true">PNG</span>tangkapan-layar.png</li>
-                <li><span class="file-ico" aria-hidden="true">ZIP</span>arsip-proyek.zip</li>
-              </ul>
-              <div class="clip">
-                <small>Clipboard terakhir</small>
-                <p id="clipText">“Teks yang kamu salin muncul di sini, siap ditempel lagi.”</p>
-                <button class="mini-btn" id="clipBtn" type="button">Simulasikan salin teks</button>
-              </div>
-              <p class="hint">Seret file ke kapsul untuk parkir sebentar, ambil lagi kapan pun. Transfer dari HP cukup pakai PIN.</p>
-            </section>
+            <div class="hero-dots" role="group" aria-label="Halaman kapsul">
+              <button class="hdot active" type="button" data-hpage="0" aria-label="Halaman musik dan lirik" aria-pressed="true"></button>
+              <button class="hdot" type="button" data-hpage="1" aria-label="Halaman pengingat sholat" aria-pressed="false"></button>
+              <button class="hdot" type="button" data-hpage="2" aria-label="Halaman status ringan" aria-pressed="false"></button>
+            </div>
           </div>
         </div>
+      </div>
+      <p class="bezel-caption">Arahkan kursor atau ketuk kapsul hitam di atas — coba tombol putar &amp; titik halamannya.</p>
+    </div>
+  </section>
 
-        <div class="scale-row">
-          <label for="scaleRange">Skala island <strong id="scaleVal">100%</strong></label>
-          <input id="scaleRange" type="range" min="75" max="130" value="100" step="1" aria-describedby="scaleVal">
-          <span class="hint-inline">75–130%, menyesuaikan resolusi &amp; multi-monitor</span>
+  <!-- ============ 2. SATU KAPSUL, BANYAK KERJAAN ============ -->
+  <section id="kapsul" class="sec">
+    <div class="sec-head">
+      <span class="eyebrow">Demo Interaktif</span>
+      <h2>Satu kapsul, <span class="accent">banyak kerjaan.</span></h2>
+      <p class="sec-lead">Nggak perlu loncat-loncat jendela. Klik lima tab di bawah buat nyobain langsung isi kapsul Swaland.</p>
+    </div>
+
+    <div class="work-island" id="workIsland">
+      <div class="wi-header">
+        <div class="wi-brand">
+          <img src="assets/swa.svg" alt="Swa" width="38" height="37">
+          <div>
+            <strong>Swaland</strong>
+            <small id="wiSubtitle">Musik &amp; lirik sinkron</small>
+          </div>
+        </div>
+        <div class="wi-tabs" role="tablist" aria-label="Fitur utama kapsul">
+          <button role="tab" id="tab-musik" aria-controls="panel-musik" aria-selected="true" data-tab="musik" type="button">Musik</button>
+          <button role="tab" id="tab-sholat" aria-controls="panel-sholat" aria-selected="false" tabindex="-1" data-tab="sholat" type="button">Sholat</button>
+          <button role="tab" id="tab-timer" aria-controls="panel-timer" aria-selected="false" tabindex="-1" data-tab="timer" type="button">Timer</button>
+          <button role="tab" id="tab-shelf" aria-controls="panel-shelf" aria-selected="false" tabindex="-1" data-tab="shelf" type="button">Shelf</button>
+          <button role="tab" id="tab-tanya" aria-controls="panel-tanya" aria-selected="false" tabindex="-1" data-tab="tanya" type="button">Tanya Swa</button>
         </div>
       </div>
 
-      <div class="dock-row">
-        <div class="dock" id="dock" aria-label="Contoh dock Swaland">
-          <button class="dock-icon dock-logo" style="--c:#FF7A00" aria-label="Swaland"><img src="assets/logo-mark.svg" alt="" width="30" height="25"></button>
-          <button class="dock-icon" style="--c1:#5AC8FA;--c2:#0A84FF" aria-label="Browser"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></button>
-          <button class="dock-icon" style="--c1:#64D2FF;--c2:#30B0C7" aria-label="Chat"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></button>
-          <button class="dock-icon" style="--c1:#FF6482;--c2:#FF2D55" aria-label="Musik"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></button>
-          <button class="dock-icon" style="--c1:#FFD60A;--c2:#FF9F0A" aria-label="File"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button>
-          <button class="dock-icon" style="--c1:#BF5AF2;--c2:#5E5CE6" aria-label="Foto"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m5 19 5-5 3 3 3-4 3 6"/></svg></button>
-          <button class="dock-icon" style="--c1:#AEAEB2;--c2:#636366" aria-label="Pengaturan"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg></button>
+      <!-- Tab 1: Musik -->
+      <div class="wi-panel" id="panel-musik" role="tabpanel" aria-labelledby="tab-musik">
+        <div class="music-row">
+          <div class="music-cover" aria-hidden="true">♪</div>
+          <div class="music-info">
+            <strong id="mTitle">Lagu Favoritmu</strong>
+            <small id="mArtist">Artis Kesayangan · dari pemutar musik PC kamu</small>
+            <p class="music-lyric" id="mLyric">“Baris lirik berjalan sinkron di sini…”</p>
+          </div>
+          <div class="music-wave" id="mWave" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
         </div>
-        <div class="status-pill" aria-label="Status contoh">
-          <span id="dockClock">--:--</span><span aria-hidden="true">·</span>
-          <span>Baterai 86%</span><span aria-hidden="true">·</span>
-          <span>Wi-Fi kuat</span>
+        <div class="wi-bar" aria-hidden="true"><span id="mProg"></span></div>
+        <div class="wi-times"><span id="mNow">0:42</span><span id="mDur">3:24</span></div>
+        <div class="wi-controls">
+          <button class="wi-btn" id="mPrev" type="button" aria-label="Lagu sebelumnya">⏮</button>
+          <button class="wi-btn wi-btn-primary" id="mPlay" type="button" aria-label="Putar lagu" aria-pressed="false">▶ Putar</button>
+          <button class="wi-btn" id="mNext" type="button" aria-label="Lagu berikutnya">⏭</button>
+        </div>
+      </div>
+
+      <!-- Tab 2: Sholat -->
+      <div class="wi-panel" id="panel-sholat" role="tabpanel" aria-labelledby="tab-sholat" hidden>
+        <div class="sholat-banner">
+          <div>
+            <small>Waktu berikutnya</small>
+            <div class="sholat-next"><strong id="nextName">—</strong> <span id="nextTime">--:--</span></div>
+          </div>
+          <div class="sholat-cd">
+            <small>Hitung mundur</small>
+            <strong id="countdown">--:--:--</strong>
+          </div>
+        </div>
+        <ul class="jadwal-grid" id="jadwalList" aria-label="Jadwal sholat hari ini"></ul>
+        <div class="sholat-foot">
+          <label for="citySel">Kota:</label>
+          <select id="citySel">
+            <option value="jakarta" selected>Jakarta (WIB)</option>
+            <option value="bandung">Bandung (WIB)</option>
+            <option value="surabaya">Surabaya (WIB)</option>
+            <option value="medan">Medan (WIB)</option>
+            <option value="makassar">Makassar (WITA)</option>
+            <option value="jayapura">Jayapura (WIT)</option>
+          </select>
+          <span class="wi-note">Kriteria Kemenag offline + dzikir &amp; arah kiblat.</span>
+        </div>
+      </div>
+
+      <!-- Tab 3: Timer -->
+      <div class="wi-panel" id="panel-timer" role="tabpanel" aria-labelledby="tab-timer" hidden>
+        <div class="timer-display">
+          <strong id="timerFace">25:00</strong>
+          <small id="timerLabel">Fokus Pomodoro</small>
+        </div>
+        <div class="wi-bar" aria-hidden="true"><span id="timerBar"></span></div>
+        <div class="wi-controls">
+          <button class="wi-btn" id="timerReset" type="button" aria-label="Ulang timer">↺ Reset</button>
+          <button class="wi-btn wi-btn-primary" id="timerToggle" type="button" aria-pressed="false">Mulai hitung</button>
+          <button class="wi-btn" id="timerPreset" type="button" aria-label="Ganti durasi timer">Ganti 5 mnt</button>
+        </div>
+      </div>
+
+      <!-- Tab 4: Shelf -->
+      <div class="wi-panel" id="panel-shelf" role="tabpanel" aria-labelledby="tab-shelf" hidden>
+        <div class="shelf-drop" id="shelfDrop" tabindex="0" role="region" aria-label="Area parkir file Shelf">
+          <div class="shelf-drop-msg">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span id="shelfPrompt">Seret file apa aja ke sini buat parkir sementara</span>
+          </div>
+          <button class="wi-chip-btn" id="shelfSimBtn" type="button">+ Simulasikan seret file</button>
+        </div>
+        <ul class="shelf-files" id="shelfList">
+          <li><span class="ext-badge">PDF</span><span class="fname">catatan-presentasi.pdf</span><small>1,2 MB</small></li>
+          <li><span class="ext-badge">PNG</span><span class="fname">revisi-desain.png</span><small>640 KB</small></li>
+        </ul>
+      </div>
+
+      <!-- Tab 5: Tanya Swa -->
+      <div class="wi-panel" id="panel-tanya" role="tabpanel" aria-labelledby="tab-tanya" hidden>
+        <div class="swa-chat" id="swaChatBox" aria-live="polite">
+          <div class="chat-bubble chat-user" id="chatQ">Ringkasin catatan rapat ini dong, Swa.</div>
+          <div class="chat-bubble chat-swa">
+            <img src="assets/swa.svg" alt="" width="28" height="27">
+            <p id="chatA">Siap! Intinya: rilis tetap Jumat pagi, Farhan cek QA akhir, dan laporan wajib lampirkan screenshot.</p>
+          </div>
+        </div>
+        <div class="chat-prompts" aria-label="Contoh pertanyaan cepat">
+          <button class="wi-chip-btn active" type="button" data-q="0">Ringkas rapat</button>
+          <button class="wi-chip-btn" type="button" data-q="1">Terjemah kilat</button>
+          <button class="wi-chip-btn" type="button" data-q="2">Hitung &amp; kurs</button>
+        </div>
+        <p class="wi-note wi-note-block">Pakai kunci Gemini milikmu sendiri, disimpan terenkripsi lokal di PC kamu.</p>
+      </div>
+    </div>
+
+    <!-- Compact Feature Chips Grid (9 items, 3x3 on desktop) -->
+    <div class="chips-grid" aria-label="Fitur lainnya di dalam Swaland">
+      <div class="fchip">
+        <span class="ico-tile" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></span>
+        <div><strong>Dikte offline</strong><span>Tahan Ctrl+Win, ngomong langsung jadi teks</span></div>
+      </div>
+      <div class="fchip">
+        <span class="ico-tile" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="m9 15 6-6M13 9h2v2"/></svg></span>
+        <div><strong>Screenshot coret + OCR</strong><span>Coret, sensor data, atau salin teks gambar</span></div>
+      </div>
+      <div class="fchip">
+        <span class="ico-tile" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><circle cx="4" cy="12" r="2"/><circle cx="12" cy="10" r="2"/><circle cx="20" cy="14" r="2"/></svg></span>
+        <div><strong>Mixer per aplikasi</strong><span>Atur volume Spotify, game, &amp; rapat terpisah</span></div>
+      </div>
+      <div class="fchip">
+        <span class="ico-tile" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span>
+        <div><strong>Cermin kamera</strong><span>Ngaca kilat sebelum on-cam, langsung mati</span></div>
+      </div>
+      <div class="fchip">
+        <span class="ico-tile" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span>
+        <div><strong>Screen time</strong><span>Durasi pakai aplikasi tercatat lokal di PC</span></div>
+      </div>
+      <div class="fchip">
+        <span class="ico-tile" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zm4 4h3v3h-3zm0-4h3"/></svg></span>
+        <div><strong>Sambung HP QR</strong><span>Kirim file &amp; teks lewat Wi-Fi lokal ber-PIN</span></div>
+      </div>
+      <div class="fchip">
+        <span class="ico-tile" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>
+        <div><strong>Pengingat makan/minum/sholat</strong><span>Sopan tanpa berisik, geser otomatis saat AFK</span></div>
+      </div>
+      <div class="fchip">
+        <span class="ico-tile" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="14" width="20" height="7" rx="3.5"/><circle cx="7" cy="17.5" r="1" fill="currentColor"/><circle cx="12" cy="17.5" r="1" fill="currentColor"/><circle cx="17" cy="17.5" r="1" fill="currentColor"/></svg></span>
+        <div><strong>Dock kaca</strong><span>Launcher bawah layar dengan ikon membesar mulus</span></div>
+      </div>
+      <div class="fchip">
+        <span class="ico-tile" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="7" rx="2"/><rect x="13" y="4" width="8" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/></svg></span>
+        <div><strong>Pusat kontrol</strong><span>Wi-Fi, kecerahan, white noise, cari Alt+Space</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. WALLPAPER STRIP ============ -->
+  <section id="wallpaper" class="sec sec-warm">
+    <div class="sec-head">
+      <span class="eyebrow eyebrow-soon">Baru di update berikutnya</span>
+      <h2>Meja kerja segar, <span class="accent">kapsul makin nyatu.</span></h2>
+      <p class="sec-lead">Galeri wallpaper kurasi &amp; live wallpaper halus bakal hadir di update berikutnya. Klik kartu di bawah buat tes tampilannya di belakang kapsul dan dock.</p>
+    </div>
+
+    <div class="wp-preview" id="wpPreview" data-wp="rio">
+      <div class="wp-backdrop" id="wpBackdrop" style="background-image:url('assets/wallpapers/rio-sunset.jpg')"></div>
+
+      <!-- Mini top notch mock -->
+      <div class="wp-notch">
+        <span class="visor-eyes visor-sm" aria-hidden="true">
+          <span class="visor-face"><b class="eye"></b><b class="eye"></b></span>
+        </span>
+        <span class="wp-notch-text">Senja di Kota · 02:14</span>
+        <span class="wp-notch-clock" id="wpClock">--:--</span>
+      </div>
+
+      <span class="wp-active-tag" id="wpActiveTag">Foto · Senja Rio</span>
+
+      <!-- Mini glass/black dock mock -->
+      <div class="wp-dock-wrap">
+        <div class="dock" id="dock" aria-label="Contoh dock kaca Swaland">
+          <button class="dock-icon dock-logo" type="button" aria-label="Swaland"><img src="assets/logo-mark.svg" alt="" width="24" height="20"></button>
+          <button class="dock-icon" style="--c1:#5AC8FA;--c2:#0A84FF" type="button" aria-label="Browser"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></button>
+          <button class="dock-icon" style="--c1:#FF6482;--c2:#FF2D55" type="button" aria-label="Musik"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></button>
+          <button class="dock-icon" style="--c1:#FFD60A;--c2:#FF9F0A" type="button" aria-label="Folder"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button>
+          <button class="dock-icon" style="--c1:#BF5AF2;--c2:#5E5CE6" type="button" aria-label="Galeri"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="10" r="1.5"/><path d="m5 19 5-5 3 3 3-4 3 6"/></svg></button>
+          <button class="dock-icon" style="--c1:#8E8E93;--c2:#48484A" type="button" aria-label="Pengaturan"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#fff" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></svg></button>
         </div>
       </div>
     </div>
-    <p class="demo-note">Ini demo hidup, bukan gambar. Klik tab-nya, putar musiknya, geser skalanya.</p>
-  </div>
-</section>
 
-<!-- ============ FITUR ============ -->
-<section id="fitur" class="section light-sec reveal">
-  <span class="sec-badge">Fitur <b>Swaland</b></span>
-  <h2>Satu kapsul, <span class="accent">banyak kerjaan.</span></h2>
-  <p class="lead">Arahin kursor ke atas layar, kebuka. Jauhin, nutup sendiri.</p>
-
-<div class="feat-grid">
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></span><div><h3>Lirik ikut nyanyi</h3><p>Baris liriknya jalan bareng lagu, karaoke kecil di atas layar.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><div><h3>Musik dari kapsul</h3><p>Putar, jeda, ganti lagu — nggak usah pindah jendela.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg></span><div><h3>Sholat tanpa internet</h3><p>Dihitung di PC kamu, ikut kriteria Kemenag, plus hitung mundur.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8" stroke-dasharray="2.5 3.2"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></span><div><h3>Dzikir &amp; kiblat</h3><p>Hitung dzikir dan cek arah kiblat, tetap di kapsul yang sama.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span><div><h3>Timer &amp; Pomodoro</h3><p>Fokus 25 menit, istirahat sebentar, Swa yang jaga waktunya.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><h3>Kalender &amp; to-do</h3><p>Agenda hari ini dan tanggal merah, kelihatan sekilas.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="7" r="3"/><path d="M17 1.5v1.6M22.5 7h-1.6M20.9 3.1l-1.1 1.1M6.5 20h11a4 4 0 0 0 .8-7.9A5.5 5.5 0 0 0 7.6 13 3.8 3.8 0 0 0 6.5 20z"/></svg></span><div><h3>Cuaca hari ini</h3><p>Bakal hujan nggak? Cek dulu sebelum berangkat.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span><div><h3>Jam kota lain</h3><p>Teman di zona waktu lain lagi jam berapa, langsung tahu.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><div><h3>Parkir file sebentar</h3><p>Seret file ke kapsul, ambil lagi kapan pun kamu butuh.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><h3>Screenshot gampang</h3><p>Tangkap layar penuh atau area, tersimpan rapi.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 9h10M7 13h7M7 17h5"/></svg></span><div><h3>Teks dari gambar</h3><p>OCR offline: teks di gambar langsung bisa ditempel.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9.5 12h5M9.5 16h3"/></svg></span><div><h3>Clipboard &amp; OTP</h3><p>Yang barusan kamu copy, plus kode OTP siap tempel.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><div><h3>HP ke PC tanpa kabel</h3><p>Pindai QR, masukin PIN, file langsung mendarat.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span><div><h3>Status PC sekilas</h3><p>CPU, RAM, baterai — cukup lirik, nggak usah buka Task Manager.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="14" width="18" height="7" rx="3.5"/><path d="M7 17.5h.01M11 17.5h.01M15 17.5h.01"/></svg></span><div><h3>Dock yang hidup</h3><p>Ikon membesar pas didekati, tetangganya ikut minggir rapi.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4M21 4v5h-5"/></svg></span><div><h3>Pengingat yang sopan</h3><p>Sholat, makan, minum, obat, gerak sebentar — diingetin Swa tanpa berisik.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></span><div><h3>Tanya Swa aja</h3><p>Pakai kunci Gemini punyamu, jawabannya nempel di kapsul.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9M8.5 3v2c0 4-2.5 7.5-5 9.5M6 8c1.5 3 4.5 5.5 8 6.5M13 21l4-9 4 9M14.5 17.5h5"/></svg></span><div><h3>Terjemah &amp; hitung cepat</h3><p>ID ⇄ EN dan hitungan kilat, nggak usah buka aplikasi lain.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11" r=".6" fill="currentColor"/><circle cx="18.5" cy="13.5" r=".6" fill="currentColor"/></svg></span><div><h3>Lagi main game?</h3><p>Game layar penuh jalan, Swaland minggir sendiri. FPS aman.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19C5 10 11 4 20 4c0 9-5 15-14 15"/><path d="M5 19c3-6 7-9 11-11"/></svg></span><div><h3>Laptop lagi hemat?</h3><p>Dia ikut pelan-pelan aja, baterai nggak cepat habis.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="10" r="1" fill="currentColor" stroke="none"/><path d="M12 21c4 0 3-4 6-4"/></svg></span><div><h3>Tema &amp; skala bebas</h3><p>Oranye bawaan, besar-kecil 75–130%, monitor berapa pun bisa.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6v12M4 10h.01M10 6v12M10 14h.01M16 6v12M16 8h.01M22 6v12M22 16h.01"/></svg></span><div><h3>Mixer per aplikasi</h3><p>Volume tiap aplikasi diatur sendiri-sendiri, langsung dari kapsul.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><h3>Cermin kamera</h3><p>Cek muka sebelum rapat, kamera mati sendiri pas ditutup.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span><div><h3>Suara latar tenang</h3><p>Hujan, ombak, hutan — ditumpuk sesukamu buat fokus atau tidur.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><div><h3>Cari apa aja, Alt+Space</h3><p>Aplikasi dan pengaturan Windows ketemu dalam sekejap.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><div><h3>Pengaturan cepat</h3><p>Wi-Fi, Bluetooth, kecerahan, mode malam — sekali klik.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 15c3-2 5 2 8 0s5 2 8 0V5c-3 2-5-2-8 0S7 3 4 5"/></svg></span><div><h3>Waktu di depan layar</h3><p>Catatan lokal per aplikasi, biar tahu kapan istirahat.</p></div></article>
-  </div>
-</section>
-
-<!-- ============ KEUNGGULAN ============ -->
-
-<section id="tanya" class="section reveal">
-  <h2>Bingung? <span class="accent">Tanya Swa aja.</span></h2>
-  <p class="lead">Tulis pertanyaanmu, jawabannya nempel di kapsul. Pakai kunci Gemini punyamu sendiri, disimpan terenkripsi di PC kamu.</p>
-  <div class="demo-card">
-    <p class="chat-q">Ringkasin catatan rapat ini dong, Swa.</p>
-    <p class="chat-a">Siap. Intinya: rilis digeser ke Jumat, kamu pegang QA, dan tidak ada yang boleh bilang "aman-aman saja" sebelum bukti screenshot keluar.</p>
-  </div>
-</section>
-<section id="dikte" class="section reveal">
-  <span class="sec-badge">Dikte <b>suara</b></span>
-  <h2>Males ngetik? <span class="accent">Ngomong aja.</span></h2>
-  <p class="lead">Tahan Ctrl+Win, ngomong, lepas — teksnya nempel sendiri di aplikasi yang lagi kamu buka. Offline beneran: suaramu diproses di PC kamu, nggak dikirim ke mana-mana. Model suaranya diunduh sekali pas kamu nyalakan, installer-nya tetap kecil.</p>
-  <div class="feat-grid">
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span><div><h3>Indo + English</h3><p>Ngerti kalimat campur-campur, bisa tambah kosakata sendiri.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span><div><h3>Tanpa GPU tetap jalan</h3><p>Model akurat ±466 MB atau ringan ±141 MB, sekali unduh, terverifikasi.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><div><h3>Format rapi</h3><p>Santai atau formal, "eh/hmm" dibuang sendiri.</p></div></article>
-  </div>
-  <div class="demo-card pill-demo"><img class="swa-pill" src="assets/swa-musik.svg" alt="" width="38" height="36" aria-hidden="true"> Listening… "besok rapat jam sembilan, jangan lupa bawa catatannya"</div>
-  <div class="demo-card"><p class="chat-a">✅ Pasted · 8 kata: "Besok rapat jam sembilan, jangan lupa bawa catatannya."</p></div>
-</section>
-<section id="pengingat" class="section light-sec reveal">
-  <span class="sec-badge">Pengingat <b>sehat</b></span>
-  <h2>Swa yang <span class="accent">ngingetin.</span></h2>
-  <p class="lead">Biar lama di depan PC tetap sehat. Sholat diingetin sebelum waktunya, minum tiap jam, makan tepat waktu, obat nggak kelewat, gerak sebentar kalau kelamaan duduk, mata istirahat — kalau kamu lagi AFK, jadwalnya geser sendiri.</p>
-  <div class="demo-card pill-demo"><img class="swa-pill" src="assets/swa-minum.svg" alt="" width="38" height="36" aria-hidden="true"> Sudah lama belum minum. Seteguk dulu yuk.</div>
-  <div class="demo-card pill-demo"><img class="swa-pill" src="assets/swa-makan.svg" alt="" width="38" height="36" aria-hidden="true"> Jam makan nih. Perut jangan dikosongin ya.</div>
-  <div class="demo-card pill-demo"><img class="swa-pill" src="assets/swa-obat.svg" alt="" width="38" height="36" aria-hidden="true"> Waktunya minum obat. Jangan ditunda ya, kata Swa dokter.</div>
-  <div class="demo-card pill-demo"><img class="swa-pill" src="assets/swa-sholat.svg" alt="" width="38" height="36" aria-hidden="true"> Maghrib 10 menit lagi. Siap-siap ya.</div>
-  <div class="demo-card pill-demo"><img class="swa-pill" src="assets/swa-gerak.svg" alt="" width="38" height="36" aria-hidden="true"> Sudah duduk lama nih. Berdiri, gerak sebentar yuk.</div>
-  <div class="demo-card pill-demo"><img class="swa-pill" src="assets/swa-baterai.svg" alt="" width="38" height="36" aria-hidden="true"> Baterai penuh. Antena Swa menyala senang.</div>
-  <div class="demo-card pill-demo"><img class="swa-pill" src="assets/swa-hujan.svg" alt="" width="38" height="36" aria-hidden="true"> Swa sudah pakai jas hujan. Peluang hujan 1 jam ke depan 70% — siap payung.</div>
-  <div class="feat-grid">
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span><div><h3>Minum &amp; gerak</h3><p>Diingetin minum tiap jam, berdiri gerak sebentar kalau kelamaan duduk. Lagi AFK? Jadwalnya geser sendiri.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg></span><div><h3>Waktu sholat</h3><p>Diingetin sebelum masuk waktunya, sesuai kotamu, tanpa internet. Makan dan obat juga sekalian.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg></span><div><h3>Waktu di depan layar</h3><p>Sudah berapa lama sesi ini kelihatan sekilas, biar tahu kapan waktunya istirahat.</p></div></article>
-  </div>
-  <div class="demo-card"><p class="chat-a">Waktu layar sesi ini: 2 jam 14 menit. Istirahatkan mata berkala ya.</p></div>
-  <div class="demo-card pill-demo"><img class="swa-pill" src="assets/swa-panas.svg" alt="" width="38" height="36" aria-hidden="true"> Panasnya 34°C. Swa pakai topi, kamu jangan lupa minum.</div>
-</section>
-<section id="tangkapan" class="section reveal">
-  <span class="sec-badge">Screenshot <b>coret</b></span>
-  <h2>Screenshot, coret, <span class="accent">beres.</span></h2>
-  <p class="lead">Tangkap layar penuh atau area aja, langsung coret di tempatnya. Simpan, tersalin, tinggal tempel di mana aja.</p>
-  <div class="feat-grid">
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span><div><h3>Coret-coret bebas</h3><p>Pena, panah, teks, penghapus. Tunjuk yang penting, lingkari yang salah.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="m4 4 16 16"/></svg></span><div><h3>Sensor yang rahasia</h3><p>Tutup nomor, nama, atau saldo pakai kotak sensor sebelum dikirim ke orang.</p></div></article>
-    <article class="feat"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></svg></span><div><h3>Ambil teksnya</h3><p>OCR offline: teks di gambar langsung kebaca, tinggal tempel. Nggak usah ketik ulang.</p></div></article>
-  </div>
-  <div class="demo-card"><p class="chat-a">Editor coret: pena oranye, panah, teks, sensor, penghapus — lalu Simpan + salin.</p></div>
-  <div class="demo-card"><p class="chat-a">Hasil OCR: "Rapat Jumat 09.00 — bawa bukti, bukan janji."</p></div>
-</section>
-<section id="sholat" class="section light-sec reveal">
-  <h2>Sholatnya jangan <span class="accent">sampai kelewat.</span></h2>
-  <p class="lead">Sesuai kotamu, kriteria Kemenag, tanpa internet. Lagi rapat? Pengingatnya diam, cukup menyala pelan.</p>
-  <div class="demo-card pill-demo"><img class="swa-pill" src="assets/swa.svg" alt="" width="34" height="32" aria-hidden="true"> Maghrib 18:05 · 42 menit lagi, santai dulu.</div>
-</section>
-<section id="hp" class="section reveal">
-  <h2>Kirim dari HP? <span class="accent">Pindai aja.</span></h2>
-  <p class="lead">Pindai QR, masukin PIN, file langsung mendarat di kapsul. Tanpa kabel, tanpa unggah ke server orang.</p>
-  <div class="demo-card"><p class="chat-a">foto-liburan.jpg diterima · tersimpan di Shelf, siap dibuka.</p></div>
-</section>
-<section id="upgrade" class="section light-sec reveal">
-  <h2>Hal kecil, <span class="accent">diperhatiin juga.</span></h2>
-  <p class="lead">Cantik doang nggak cukup. Ini yang bikin dia kepakai beneran tiap hari, termasuk pas main game atau laptop lagi ngos-ngosan.</p>
-  <div class="cards">
-    <article class="card">
-      <div class="card-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11" r=".6" fill="currentColor"/><circle cx="18.5" cy="13.5" r=".6" fill="currentColor"/></svg></div>
-      <h3>Lagi main game?</h3>
-      <p>Pas game layar penuh jalan, Swaland minggir dan berhenti ganggu. FPS aman, fokus juga aman.</p>
-    </article>
-    <article class="card">
-      <div class="card-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 10 11 4 20 4c0 9-5 15-14 15"/><path d="M5 19c3-6 7-9 11-11"/></svg></div>
-      <h3>Laptop lagi hemat baterai?</h3>
-      <p>Dia ngikutin keadaan PC kamu. Spek rendah tetap responsif, baterai nggak cepat habis.</p>
-    </article>
-    <article class="card">
-      <div class="card-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
-      <h3>Liriknya ikut nyanyi</h3>
-      <p>Baris liriknya jalan ngikutin lagu. Karaoke kecil di atas layar, nggak usah buka aplikasi lain.</p>
-    </article>
-    <article class="card">
-      <div class="card-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke-dasharray="2.5 3.2"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></div>
-      <h3>Sholat dan dzikir, tanpa internet</h3>
-      <p>Hitung dzikir plus jadwal dan hitung mundur sholat kriteria Kemenag, dihitung lokal. Tidak ada internet pun tetap jalan.</p>
-    </article>
-    <article class="card">
-      <div class="card-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
-      <h3>Dari HP ke PC, tinggal pindai</h3>
-      <p>Pindai QR, masukin PIN, file langsung mendarat. Tanpa kabel, tanpa akun, tanpa unggah ke server orang.</p>
-    </article>
-    <article class="card">
-      <div class="card-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
-      <h3>Datamu ya datamu</h3>
-      <p>Semuanya tinggal di PC kamu. Nggak ada akun, iklan, apalagi yang ngintip kebiasaanmu.</p>
-    </article>
-  </div>
-
-  <div class="compare" role="table" aria-label="Perbandingan island biasa dan Swaland">
-    <div class="compare-row compare-head" role="row">
-      <span role="columnheader"></span><span role="columnheader">Island biasa</span><span role="columnheader" class="accent">Swaland</span>
+    <div class="wp-strip" role="group" aria-label="Pilihan contoh wallpaper">
+      <button class="wp-card active" type="button" data-kind="Foto" data-label="Senja Rio" data-img="assets/wallpapers/rio-sunset.jpg" aria-pressed="true">
+        <span class="wp-thumb" style="background-image:url('assets/wallpapers/rio-sunset.jpg')"></span>
+        <span class="wp-name">Senja Rio</span>
+      </button>
+      <button class="wp-card" type="button" data-kind="Live" data-label="Bara Swa" data-grad="live-amber" aria-pressed="false">
+        <span class="wp-thumb wp-grad-amber"></span>
+        <span class="wp-name">Bara Swa <em>Live</em></span>
+      </button>
+      <button class="wp-card" type="button" data-kind="Foto" data-label="Nebula Cincin" data-img="assets/wallpapers/ring-nebula.jpg" aria-pressed="false">
+        <span class="wp-thumb" style="background-image:url('assets/wallpapers/ring-nebula.jpg')"></span>
+        <span class="wp-name">Nebula Cincin</span>
+      </button>
+      <button class="wp-card" type="button" data-kind="Foto" data-label="Gurun Utah" data-img="assets/wallpapers/utah-dunes.jpg" aria-pressed="false">
+        <span class="wp-thumb" style="background-image:url('assets/wallpapers/utah-dunes.jpg')"></span>
+        <span class="wp-name">Gurun Utah</span>
+      </button>
+      <button class="wp-card" type="button" data-kind="Live" data-label="Langit Senja" data-grad="live-dusk" aria-pressed="false">
+        <span class="wp-thumb wp-grad-dusk"></span>
+        <span class="wp-name">Langit Senja <em>Live</em></span>
+      </button>
+      <button class="wp-card" type="button" data-kind="Foto" data-label="Perahu Senja" data-img="assets/wallpapers/sunset-sailboats.jpg" aria-pressed="false">
+        <span class="wp-thumb" style="background-image:url('assets/wallpapers/sunset-sailboats.jpg')"></span>
+        <span class="wp-name">Perahu Senja</span>
+      </button>
+      <button class="wp-card" type="button" data-kind="Foto" data-label="Bima Sakti" data-img="assets/wallpapers/milky-way.jpg" aria-pressed="false">
+        <span class="wp-thumb" style="background-image:url('assets/wallpapers/milky-way.jpg')"></span>
+        <span class="wp-name">Bima Sakti</span>
+      </button>
+      <button class="wp-card" type="button" data-kind="Live" data-label="Aurora Malam" data-grad="live-aurora" aria-pressed="false">
+        <span class="wp-thumb wp-grad-aurora"></span>
+        <span class="wp-name">Aurora Malam <em>Live</em></span>
+      </button>
     </div>
-    <div class="compare-row" role="row"><span role="cell">Saat game layar penuh</span><span role="cell">Tetap melayang, makan CPU</span><span role="cell">Minggir otomatis (Lagi main game?)</span></div>
-    <div class="compare-row" role="row"><span role="cell">Di laptop kelas hemat</span><span role="cell">Animasi berat, baterai boros</span><span role="cell">Laptop lagi hemat baterai? adaptif</span></div>
-    <div class="compare-row" role="row"><span role="cell">Musik</span><span role="cell">Judul lagu saja</span><span role="cell">+ lirik sinkron LRCLIB</span></div>
-    <div class="compare-row" role="row"><span role="cell">Ibadah</span><span role="cell">Tidak ada</span><span role="cell">Sholat offline + dzikir</span></div>
-    <div class="compare-row" role="row"><span role="cell">Sehari-hari</span><span role="cell">Buka aplikasi satu-satu</span><span role="cell">Kalender, to-do, cuaca, clipboard + OTP di kapsul</span></div>
-    <div class="compare-row" role="row"><span role="cell">Akun &amp; iklan</span><span role="cell">Sering diminta</span><span role="cell">Tidak ada, data lokal</span></div>
-  </div>
-</section>
 
-<!-- ============ CARA PAKAI ============ -->
-<section id="cara" class="section reveal">
-  <h2>Mulai pakainya <span class="accent">gampang banget</span></h2>
-  <ol class="steps">
-    <li><strong>1 · Download, pasang</strong><p>Installer kalau mau praktis, Portable kalau mau coba dulu. Nggak pakai daftar akun segala.</p></li>
-    <li><strong>2 · Atur sekali aja</strong><p>Pilih kotamu, atur besar kapsulnya, selesai. Swa yang nebak sisanya.</p></li>
-    <li><strong>3 · Udah, biar Swa yang kerja</strong><p>Musik, sholat, timer, file — muncul pas dibutuhkan, minggir pas kamu main game.</p></li>
-  </ol>
-</section>
+    <p class="wp-attrib">Kredit foto: <em>Rio Sunset</em> (CC0, Wilfredo Rodriguez) · <em>Ring Nebula</em> (Domain Publik, NASA) · <em>Utah Dunes</em> (Domain Publik, BLM) · <em>Sunset Sailboats</em> (CC0, Julian Lupyan) · <em>Milky Way</em> (Domain Publik, NASA/JPL-Caltech/UCLA). Fitur galeri &amp; live wallpaper hadir di update berikutnya.</p>
+  </section>
 
-<!-- ============ PRIVASI ============ -->
-<section id="privasi" class="section privacy light-sec reveal">
-  <h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Ringan. <span class="accent">Nggak ganggu PC kamu.</span></h2>
-  <p class="lead">Kalau lagi diam, Swa nggak kerja. Fitur yang nggak kamu nyalain nggak makan memori.</p>
-  <div class="privacy-grid">
-    <article><h3>Tanpa akun</h3><p>Nggak ada daftar, nggak ada login, nggak ada profil diam-diam.</p></article>
-    <article><h3>Tanpa iklan, tanpa dilacak</h3><p>Nggak ada iklan, nggak ada laporan diam-diam soal kebiasaanmu.</p></article>
-    <article><h3>Semua di PC kamu</h3><p>Pengaturan, file parkiran, clipboard, dzikir — semuanya di PC kamu sendiri.</p></article>
-    <article><h3>Internet cuma pas perlu</h3><p>Lirik, cuaca, sama cek update aja yang online. Sisanya, termasuk jadwal sholat, jalan tanpa internet.</p></article>
-    <article><h3>Tanya Swa aja pakai kuncimu</h3><p>Kunci Gemini-nya punyamu sendiri, disimpan terenkripsi di PC kamu. Kamu yang pegang kendali.</p></article>
-  </div>
-</section>
+  <!-- ============ 4. PENGINGAT & KOSTUM SWA ============ -->
+  <section id="kostum" class="sec">
+    <div class="sec-head">
+      <span class="eyebrow">Teman Sehat</span>
+      <h2>Swa ganti kostum, <span class="accent">ikut keadaanmu.</span></h2>
+      <p class="sec-lead">Ngingetinnya sopan dari kapsul atas, nggak berisik, dan otomatis geser jadwal kalau kamu lagi AFK. Ketuk kostumnya buat lihat sapaannya.</p>
+    </div>
 
-<!-- ============ UNDUH ============ -->
-<section id="unduh" class="section reveal">
-  <h2>Gratis, <span class="accent">selamanya.</span></h2>
-  <p class="lead">Nggak ada iklan, nggak ada akun, nggak ada versi berbayar. Suka dengan aplikasi ini? Traktir biar Swa lebih semangat. Tapi traktirannya nggak buat Swa, langsung jadi sedekah buat yang membutuhkan. Kami nggak ambil sepeser pun.</p>
-  <div class="dl-grid">
-    <article class="dl-card dl-main">
-      <span class="logo-tile"><img src="assets/logo-mark.svg" alt="" width="44" height="36"></span>
-      <p class="dl-tag">Paling praktis</p>
-      <h3>Installer</h3>
-      <ul class="dl-list">
-        <li>Pasang sekali, tiap PC nyala dia ikut jalan</li>
-        <li>Yang paling gampang buat kebanyakan orang</li>
-        <li>Ukuran paket ±5,9 MB</li>
-      </ul>
-      <a class="btn btn-big btn-dark" href="https://github.com/frhnkrnwn/swaland/releases/download/v1.0.2-beta.3/Swaland-Setup-1.0.2.exe">↓ Unduh Installer</a>
-      <p class="hint-dark">Muncul peringatan SmartScreen? Klik <strong>More info</strong>, lalu <strong>Run anyway</strong> — wajar untuk aplikasi baru dari pengembang independen.</p>
-    </article>
-    <article class="dl-card">
-      <span class="logo-tile"><img src="assets/logo-mark.svg" alt="" width="44" height="36"></span>
-      <p class="dl-tag dl-tag-silver">Tanpa install</p>
-      <h3>Portable</h3>
-      <ul class="dl-list">
-        <li>Ekstrak, klik, jalan. Nggak pakai install</li>
-        <li>Enak buat coba dulu, atau dibawa ke mana-mana</li>
-        <li>Ukuran paket ±6,9 MB</li>
-      </ul>
-      <a class="btn btn-big" href="https://github.com/frhnkrnwn/swaland/releases/download/v1.0.2-beta.3/Swaland-portable.zip">↓ Unduh Portable</a>
-      <p class="hint">Mau hapus? Tutup, hapus foldernya, beres.</p>
-    </article>
-  </div>
-  <div class="note">
-    <h3>Catatan jujur</h3>
-    <p>Windows 10 versi 2004 ke atas atau Windows 11, 64-bit. Bila paket rilis membutuhkannya, pasang juga <strong>.NET 8 Desktop Runtime</strong> — keterangan pastinya ada di catatan tiap rilis. Keduanya gratis, tanpa akun, tanpa iklan. Rilis pertama menyusul bila asetnya belum tersedia di halaman rilis resmi GitHub; pastikan kamu mengambil paket hanya dari tautan di halaman ini.</p>
-  </div>
-</section>
+    <!-- Black capsule notification preview reacting to clicked costume -->
+    <div class="costume-pill" id="costumeToast" aria-live="polite">
+      <img id="toastImg" src="assets/swa-minum.svg" alt="" width="42" height="41">
+      <div>
+        <strong id="toastTitle">Pengingat Minum</strong>
+        <p id="toastLine">“Udah sejam fokus di depan layar. Seteguk air dulu yuk.”</p>
+      </div>
+    </div>
 
-<!-- ============ FAQ ============ -->
-<section id="faq" class="section faq-light reveal">
-  <h2>Pertanyaan umum</h2>
-  <div class="faq">
-    <div class="faq-item"><button aria-expanded="false">Beneran gratis?</button><div class="faq-body" hidden><p>Iya, semua fitur gratis tanpa batas, tanpa akun, tanpa iklan. Kalau mau traktir, traktirannya nggak buat Swa, langsung jadi sedekah buat yang membutuhkan lewat Kitabisa.</p></div></div>
-    <div class="faq-item"><button aria-expanded="false">Berat nggak di PC?</button><div class="faq-body" hidden><p>Nggak. Swa cuma kerja pas ada yang berubah. Fitur yang nggak kamu nyalain, nggak makan memori.</p></div></div>
-    <div class="faq-item"><button aria-expanded="false">Data saya dikirim ke mana?</button><div class="faq-body" hidden><p>Nggak ke mana-mana. To-do, shelf, clipboard, semuanya tinggal di PC kamu. Tanpa akun, tanpa pelacakan.</p></div></div>
-    <div class="faq-item"><button aria-expanded="false">Butuh internet?</button><div class="faq-body" hidden><p>Nggak wajib. Internet cuma dipakai buat lirik, cuaca, sama cek update. Sisanya jalan offline.</p></div></div>
-    <div class="faq-item"><button aria-expanded="false">Lirik lagunya dari mana? Aman buat akun Spotify?</button><div class="faq-body" hidden><p>Dari LRCLIB, database lirik terbuka. Swa nggak login ke Spotify/YouTube, jadi akunmu aman.</p></div></div>
-    <div class="faq-item"><button aria-expanded="false">Mengganggu saat main game?</button><div class="faq-body" hidden><p>Nggak. Lagi main game? bikin Swaland minggir sendiri saat aplikasi layar penuh jalan.</p></div></div>
-    <div class="faq-item"><button aria-expanded="false">Nemu bug atau ada yang aneh?</button><div class="faq-body" hidden><p>Klik tombol Lapor bug di pojok kanan bawah. Ceritain aja apa yang terjadi, nggak perlu akun.</p></div></div>
-  </div>
-</section>
+    <div class="costume-strip" aria-label="Daftar kostum pengingat Swa">
+      <button class="costume-card active" type="button" data-img="assets/swa-minum.svg" data-title="Pengingat Minum" data-line="“Udah sejam fokus di depan layar. Seteguk air dulu yuk.”">
+        <img src="assets/swa-minum.svg" alt="Swa bawa botol minum" width="76" height="74">
+        <strong>Waktunya Minum</strong>
+        <span>Seteguk tiap jam biar tetap segar.</span>
+      </button>
+      <button class="costume-card" type="button" data-img="assets/swa-sholat.svg" data-title="Waktu Sholat" data-line="“Maghrib 10 menit lagi. Siap-siap pelan-pelan ya.”">
+        <img src="assets/swa-sholat.svg" alt="Swa pengingat waktu sholat dengan bulan sabit" width="76" height="74">
+        <strong>Waktu Sholat</strong>
+        <span>Diingetin lembut sebelum adzan.</span>
+      </button>
+      <button class="costume-card" type="button" data-img="assets/swa-makan.svg" data-title="Jam Makan" data-line="“Jam makan nih. Perut jangan dikosongin ya.”">
+        <img src="assets/swa-makan.svg" alt="Swa bawa sepiring makanan" width="76" height="74">
+        <strong>Jam Makan</strong>
+        <span>Kerjaan lanjut habis isi tenaga.</span>
+      </button>
+      <button class="costume-card" type="button" data-img="assets/swa-obat.svg" data-title="Swa Dokter" data-line="“Jadwal minum obat sekarang, jangan ditunda ya.”">
+        <img src="assets/swa-obat.svg" alt="Swa pakai topi dokter dan botol obat" width="76" height="74">
+        <strong>Minum Obat</strong>
+        <span>Topi dokter siap jagain jadwalmu.</span>
+      </button>
+      <button class="costume-card" type="button" data-img="assets/swa-gerak.svg" data-title="Gerak Sebentar" data-line="“Udah kelamaan duduk nih. Berdiri, regangin bahu yuk.”">
+        <img src="assets/swa-gerak.svg" alt="Swa pakai ikat kepala olahraga hijau" width="76" height="74">
+        <strong>Peregangan</strong>
+        <span>Bangun sebentar kalau kelamaan duduk.</span>
+      </button>
+      <button class="costume-card" type="button" data-img="assets/swa-hujan.svg" data-title="Info Cuaca Hujan" data-line="“Peluang hujan sejam lagi tinggi, siapin payung ya.”">
+        <img src="assets/swa-hujan.svg" alt="Swa bawa payung hujan" width="76" height="74">
+        <strong>Sedia Payung</strong>
+        <span>Kabar duluan sebelum turun hujan.</span>
+      </button>
+      <button class="costume-card" type="button" data-img="assets/swa-panas.svg" data-title="Cuaca Terik" data-line="“Di luar panas 34°C. Swa pakai topi, kamu perbanyak minum.”">
+        <img src="assets/swa-panas.svg" alt="Swa pakai topi kuning saat cuaca terik" width="76" height="74">
+        <strong>Cuaca Terik</strong>
+        <span>Pakai topi pas suhu luar lagi menyengat.</span>
+      </button>
+      <button class="costume-card" type="button" data-img="assets/swa-musik.svg" data-title="Teman Musik" data-line="“Headphone nyala, lirik jalan bareng lagu favoritmu.”">
+        <img src="assets/swa-musik.svg" alt="Swa pakai headphone musik" width="76" height="74">
+        <strong>Teman Lagu</strong>
+        <span>Ikut manggut selama lagu berputar.</span>
+      </button>
+      <button class="costume-card" type="button" data-img="assets/swa-baterai.svg" data-title="Baterai Penuh" data-line="“Baterai penuh 100%! Antena Swa menyala senang.”">
+        <img src="assets/swa-baterai.svg" alt="Swa dengan indikator petir hijau baterai penuh" width="76" height="74">
+        <strong>Baterai Penuh</strong>
+        <span>Kasih tahu pas cas laptop sudah penuh.</span>
+      </button>
+      <button class="costume-card" type="button" data-img="assets/swa-lemah.svg" data-title="Baterai Tipis" data-line="“Baterai mulai merah nih, colok charger sebelum mati.”">
+        <img src="assets/swa-lemah.svg" alt="Swa dengan ikon baterai lemah merah" width="76" height="74">
+        <strong>Baterai Tipis</strong>
+        <span>Ngingetin colok daya sebelum kerjaan hilang.</span>
+      </button>
+      <button class="costume-card" type="button" data-img="assets/swa-ngantuk.svg" data-title="Waktunya Istirahat" data-line="“Udah larut malam nih. Simpan kerjaannya, istirahat yuk.”">
+        <img src="assets/swa-ngantuk.svg" alt="Swa mengantuk di malam hari" width="76" height="74">
+        <strong>Larut Malam</strong>
+        <span>Ikut ngantuk kalau kamu lembur kejauhan.</span>
+      </button>
+      <button class="costume-card" type="button" data-img="assets/swa-pesta.svg" data-title="Sesi Fokus Selesai" data-line="“Target fokus tercapai! Mantap, istirahat sebentar ya.”">
+        <img src="assets/swa-pesta.svg" alt="Swa pakai topi pesta merayakan target selesai" width="76" height="74">
+        <strong>Target Beres</strong>
+        <span>Topi pesta kecil tiap sesi fokus tuntas.</span>
+      </button>
+    </div>
+  </section>
 
-<!-- ============ CHANGELOG ============ -->
-<section id="yang-baru" class="section reveal">
-  <h2>Yang baru</h2>
-  <article class="changelog">
-    <h3>v1.0 — pertama kali rilis</h3>
-    <ul>
-      <li>Island interaktif: musik + lirik sinkron LRCLIB, sholat offline kriteria Kemenag + adzan + dzikir, timer/Pomodoro/stopwatch, shelf file.</li>
-      <li>Lagi main game? (minggir saat layar penuh) dan Laptop lagi hemat baterai? (dia ikut pelan-pelan aja).</li>
-      <li>Kirim file dari HP, cukup pindai QR, status CPU/RAM/baterai, dock + kapsul status.</li>
-      <li>Kalender, to-do, hari libur, cuaca + hujan, screenshot, clipboard + OTP.</li>
-      <li>Multi-monitor, deteksi resolusi, skala 75–130%, tema, bahasa Indonesia &amp; English, robot Swa.</li>
-      <li>Semua fitur gratis: Tanya Swa aja, OCR, terjemahan, Google Calendar, widget, hitung cepat, arah kiblat.</li>
-    </ul>
-  </article>
-</section>
-<section class="section"><div class="note"><p><strong>SHA-256 installer v1.0.2-beta.3:</strong> <code>f638903a5a3964fcf05ea43de1a948a8ed42be3fc298ba0609e3ea88a4f1d58e</code><br><strong>SHA-256 portable:</strong> <code>d7479a3a3671309219c435b563bf62bbfee0f7eb361a4e70f21e9b53b91c3923</code></p></div></section>
-<section id="penutup" class="section reveal">
-  <div class="closing-card">
-    <img class="closing-swa" src="assets/swa-astronot.svg" alt="Swa pakai helm astronot" width="170" height="159">
-    <h2>Biar Swa yang urus.</h2>
-    <p>Download gratis buat Windows 10/11. Tinggal pasang, langsung pakai.</p>
-    <a class="btn btn-big" href="#unduh">↓ Unduh untuk Windows</a>
-    <p>Suka dengan aplikasi ini? Traktir biar Swa lebih semangat. Tapi traktirannya nggak buat Swa, langsung jadi sedekah buat yang membutuhkan. Kami nggak ambil sepeser pun.</p>
-    <a class="btn" href="https://kitabisa.com" target="_blank" rel="noopener">☕ Traktir kopi jadi sedekah</a>
-  </div>
-</section>
+  <!-- ============ 5. RINGAN & PRIVAT + CARA MULAI 3 LANGKAH ============ -->
+  <section id="mulai" class="sec">
+    <div class="dual-grid">
+      <div class="info-card">
+        <span class="eyebrow">Ringan &amp; Privat</span>
+        <h2>Irit memori, <span class="accent">data tetap di PC.</span></h2>
+        <div class="stat-pills">
+          <div class="stat-box">
+            <strong>Ringan, ±57 MB</strong>
+            <span>RAM saat diam (terukur CI)</span>
+          </div>
+          <div class="stat-box">
+            <strong>2,5 ms</strong>
+            <span>Respons hover kapsul</span>
+          </div>
+        </div>
+        <ul class="trust-list">
+          <li>
+            <span class="ico-tile" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+            <div><strong>Tanpa akun, iklan, atau pelacak</strong><span>To-do, shelf, clipboard, sampai dikte tinggal lokal di perangkatmu.</span></div>
+          </li>
+          <li>
+            <span class="ico-tile" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r="1" fill="currentColor"/><circle cx="18.5" cy="13.5" r="1" fill="currentColor"/></svg></span>
+            <div><strong>Tahu diri pas main game &amp; baterai hemat</strong><span>Minggir otomatis saat layar penuh, dan melambat halus di mode hemat baterai.</span></div>
+          </li>
+          <li>
+            <span class="ico-tile" aria-hidden="true"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg></span>
+            <div><strong>Internet cuma pas perlu + Auto-update OTA</strong><span>Hanya lirik, cuaca, &amp; pembaruan OTA yang online; jadwal sholat tetap jalan offline.</span></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="info-card">
+        <span class="eyebrow">3 Langkah</span>
+        <h2>Pasang semenit, <span class="accent">langsung jalan.</span></h2>
+        <ol class="step-list">
+          <li>
+            <span class="step-num" aria-hidden="true">1</span>
+            <div>
+              <strong>Unduh sesuai selera</strong>
+              <p>Pilih <em>Installer</em> (±5,9 MB) biar otomatis jalan tiap Windows nyala, atau <em>Portable</em> (±6,9 MB) kalau mau langsung klik tanpa install.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">2</span>
+            <div>
+              <strong>Atur kota &amp; ukuran sekali aja</strong>
+              <p>Pilih kotamu buat jadwal sholat Kemenag dan sesuaikan skala kapsul (75–130%) di monitor utama atau multi-monitor.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-num" aria-hidden="true">3</span>
+            <div>
+              <strong>Beres, biar Swa yang urus</strong>
+              <p>Dekatkan kursor ke atas layar kapan pun butuh. Setiap ada rilis baru di Windows 10/11, aplikasinya bisa <strong>auto-update OTA</strong>.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. FAQ + TRAKTIR KOPI + CLOSING BLACK CTA ============ -->
+  <section id="faq" class="sec">
+    <div class="faq-charity-grid">
+      <div>
+        <span class="eyebrow">Tanya Jawab</span>
+        <h2>Yang sering ditanyain.</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" aria-expanded="false">Beneran gratis selamanya, nggak ada versi Pro?</button>
+            <div class="faq-body" hidden><p>Iya, gratis selamanya tanpa langganan, tanpa tier Pro, tanpa akun, dan tanpa iklan. Semua fitur terbuka penuh untuk Windows 10/11.</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" aria-expanded="false">Berat nggak di laptop, atau ganggu pas main game?</button>
+            <div class="faq-body" hidden><p>Nggak. Saat diam konsumsinya ringan, ±57 MB RAM dengan respons hover 2,5 ms. Waktu kamu buka game atau video layar penuh, kapsul otomatis minggir sendiri.</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" aria-expanded="false">Data pribadi dan suara dikte saya aman?</button>
+            <div class="faq-body" hidden><p>Aman di PC kamu sendiri. Dikte suara, OCR gambar, jadwal sholat, clipboard, dan shelf diproses lokal. Untuk Tanya Swa, kunci API Gemini milikmu disimpan terenkripsi di perangkatmu.</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" aria-expanded="false">Gimana cara dapat fitur baru nanti?</button>
+            <div class="faq-body" hidden><p>Swaland sudah mendukung auto-update OTA untuk cek dan unduh pembaruan resmi, atau kamu bisa ambil paket terbaru kapan saja di GitHub Releases.</p></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" aria-expanded="false">Muncul jendela biru Windows SmartScreen saat buka?</button>
+            <div class="faq-body" hidden><p>Itu wajar buat rilis independen baru. Klik <strong>More info</strong> lalu <strong>Run anyway</strong> — kamu juga bisa cocokkan kode SHA-256 resmi di kotak unduhan bawah.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="charity-card" aria-label="Traktir Kopi untuk Sedekah">
+        <span class="ico-tile ico-tile-lg" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M10 2v3M6 3v2M14 3v2"/></svg>
+        </span>
+        <h3>Traktir Kopi = Sedekah</h3>
+        <p class="charity-copy">Suka dengan aplikasi ini? Traktir biar Swa lebih semangat. Tapi traktirannya nggak buat Swa, langsung jadi sedekah buat yang membutuhkan. Kami nggak ambil sepeser pun.</p>
+        <a class="btn" href="https://kitabisa.com" target="_blank" rel="noopener">☕ Traktir lewat Kitabisa</a>
+      </aside>
+    </div>
+
+    <!-- Closing Black Download CTA with Swa -->
+    <div id="unduh" class="closing-black">
+      <img class="closing-swa" src="assets/swa-astronot.svg" alt="Swa memakai helm astronot" width="144" height="139">
+      <span class="closing-tag">v1.0.2-beta.3 · Windows 10/11 (64-bit) · Gratis selamanya</span>
+      <h2>Siap ditemenin Swa hari ini?</h2>
+      <p class="closing-sub">Pasang sekali, ringan ±57 MB, tanpa akun, dan sudah siap auto-update OTA.</p>
+
+      <div class="closing-btns">
+        <a class="btn btn-lg" href="https://github.com/frhnkrnwn/swaland/releases" target="_blank" rel="noopener">↓ Buka Halaman Unduhan (Releases)</a>
+        <a class="btn-dark-pill" href="https://github.com/frhnkrnwn/swaland/releases/download/v1.0.2-beta.3/Swaland-Setup-1.0.2.exe">Installer .exe (±5,9 MB)</a>
+        <a class="btn-dark-pill" href="https://github.com/frhnkrnwn/swaland/releases/download/v1.0.2-beta.3/Swaland-portable.zip">Portable .zip (±6,9 MB)</a>
+      </div>
+
+      <details class="sha-details">
+        <summary>Lihat SHA-256 resmi v1.0.2-beta.3 &amp; catatan .NET 8</summary>
+        <div class="sha-content">
+          <p><strong>Installer (.exe):</strong> <code>f638903a5a3964fcf05ea43de1a948a8ed42be3fc298ba0609e3ea88a4f1d58e</code></p>
+          <p><strong>Portable (.zip):</strong> <code>d7479a3a3671309219c435b563bf62bbfee0f7eb361a4e70f21e9b53b91c3923</code></p>
+          <p class="sha-note">Untuk Windows 10 (2004+) atau Windows 11 64-bit. Bila diminta saat pertama buka, pasang .NET 8 Desktop Runtime sesuai petunjuk di halaman rilis.</p>
+        </div>
+      </details>
+    </div>
+  </section>
 </main>
-<a class="bug-fab" id="bugFab" href="https://github.com/frhnkrnwn/swaland/issues/new" target="_blank" rel="noopener" aria-label="Lapor bug Swaland" title="Lapor bug"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6a4 4 0 0 1 8 0M5 10h14v4a7 7 0 0 1-14 0zM12 10v11M5 13H2.5M21.5 13H19M6 19l-2 2M18 19l2 2M9 6 7 3.5M15 6l2-2.5"/></svg><span>Lapor bug</span></a>
 
-<footer>
-  <span class="logo-tile logo-tile-footer"><img src="assets/logo-mark.svg" alt="Logo Swaland" width="52" height="43"></span>
-  <p><strong>Swa<em>land</em></strong> oleh Farhan, ditemani Swa</p>
-  <p class="fine">Gratis dipakai untuk semua pengguna Windows 10/11, lisensi proprietary (bukan open-source). Datamu tetap lokal di perangkatmu.</p>
-  <p class="fine"><a href="https://github.com/frhnkrnwn/swaland" target="_blank" rel="noopener">★ github.com/frhnkrnwn/swaland</a> · <a href="https://github.com/frhnkrnwn/swaland/releases" target="_blank" rel="noopener">Rilis &amp; unduhan</a> · <a href="https://github.com/frhnkrnwn/swaland/issues/new" target="_blank" rel="noopener">Lapor bug</a></p>
+<a class="bug-fab" id="bugFab" href="https://github.com/frhnkrnwn/swaland/issues/new" target="_blank" rel="noopener" aria-label="Lapor bug Swaland" title="Lapor bug">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6a4 4 0 0 1 8 0M5 10h14v4a7 7 0 0 1-14 0zM12 10v11M5 13H2.5M21.5 13H19M6 19l-2 2M18 19l2 2M9 6 7 3.5M15 6l2-2.5"/></svg>
+  <span>Lapor bug</span>
+</a>
+
+<footer class="site-footer">
+  <div class="footer-brand">
+    <span class="logo-tile"><img src="assets/logo-mark.svg" alt="Logo Swaland" width="24" height="20"></span>
+    <strong>Swa<em>land</em></strong>
+    <span>oleh Farhan, ditemani Swa</span>
+  </div>
+  <p class="footer-links">
+    <a href="https://github.com/frhnkrnwn/swaland" target="_blank" rel="noopener">GitHub</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://github.com/frhnkrnwn/swaland/releases" target="_blank" rel="noopener">Rilis v1.0.2-beta.3</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://kitabisa.com" target="_blank" rel="noopener">Traktir Kopi</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://github.com/frhnkrnwn/swaland/issues/new" target="_blank" rel="noopener">Lapor Bug</a>
+  </p>
 </footer>
 
 <script src="app.js" defer></script>
