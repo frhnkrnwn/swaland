@@ -583,3 +583,27 @@ footer a{color:#D95400}
 .promo-sound:hover{background:#F25C00}
 .promo-sound:focus-visible{outline:3px solid #FFB340;outline-offset:2px}
 @media (max-width:640px){.promo-video{margin-top:2rem}.promo-video video{border-radius:20px}.promo-sound{right:.7rem;top:.7rem;padding:.55rem .9rem;font-size:.9rem}}
+
+/* ===== v7 presisi pixel-perfect (audit screenshot 19 Des) ===== */
+.hero h1{text-wrap:balance}
+@media (max-width:640px){
+  .hero h1{font-size:clamp(1.85rem,8.2vw,2.05rem);line-height:1.14;padding-inline:.25rem}
+  .stats li{align-items:center;text-align:center}
+  .stats span{max-width:11ch}
+  .badge{font-size:.78rem;padding-inline:.8rem;white-space:normal;text-align:center;line-height:1.45}
+}
+.pill-demo{padding:.85rem 1.15rem;border-radius:28px;font-size:.98rem;line-height:1.5;gap:.85rem}
+.pill-demo .swa-pill{width:44px;height:auto}
+.demo-card{overflow-wrap:break-word}
+.note code{word-break:break-all;font-size:.82rem;line-height:1.7}
+.feat-ico svg{display:block}
+.feat{align-items:center}
+.card-ico{display:grid;place-items:center}
+.dl-card .logo-tile{display:inline-grid;place-items:center;vertical-align:middle;margin-right:.6rem}
+.dl-tag{display:inline-block;vertical-align:middle;margin:0}
+.closing-card .btn{white-space:normal}
+@media (max-width:640px){
+  .pill-demo{padding:.8rem 1rem;font-size:.94rem}
+  .compare-row{gap:.2rem}
+  .section h2{text-wrap:balance}
+}
