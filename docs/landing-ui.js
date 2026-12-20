@@ -1,6 +1,7 @@
 "use strict";
 /* Swaland landing-ui: nav mobile sheet, wallpaper strip switcher,
-   dock magnify berbasis layout, baris kostum Swa, dan tombol lapor bug. */
+   dock magnify berbasis transform (baseline terkunci, ukuran dock stabil),
+   baris kostum Swa, dan tombol lapor bug. */
 (function () {
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -60,28 +61,23 @@
     });
   });
 
-  /* ---------- 3. Dock kaca magnify (width/height layout, baseline terkunci) ---------- */
+  /* ---------- 3. Dock kaca magnify (transform scale, baseline terkunci, ukuran dock tetap) ---------- */
   var dock = document.getElementById("dock");
   var notchText = document.querySelector(".wp-notch-text");
   if (dock) {
     var icons = Array.prototype.slice.call(dock.querySelectorAll(".dock-icon"));
-    var baseSize = function () {
-      return parseFloat(getComputedStyle(dock).getPropertyValue("--dock-base")) || 40;
-    };
     var magnify = function (center) {
-      var base = baseSize();
       icons.forEach(function (icon, i) {
         var dist = Math.abs(i - center);
-        var factor = reduced ? 1 : Math.max(1, 1.42 - dist * 0.22);
-        var px = Math.round(base * factor) + "px";
-        icon.style.width = px;
-        icon.style.height = px;
+        var factor = reduced ? 1 : Math.max(1, 1.26 - dist * 0.15);
+        icon.style.setProperty("--dock-scale", factor.toFixed(3));
+        icon.classList.toggle("is-magnified", i === center && factor > 1);
       });
     };
     var resetDock = function () {
       icons.forEach(function (icon) {
-        icon.style.width = "";
-        icon.style.height = "";
+        icon.style.removeProperty("--dock-scale");
+        icon.classList.remove("is-magnified");
       });
     };
     icons.forEach(function (icon, i) {

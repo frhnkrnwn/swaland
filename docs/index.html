@@ -39,7 +39,7 @@
     </nav>
     <div class="nav-actions">
       <a class="btn-outline nav-coffee" href="https://kitabisa.com" target="_blank" rel="noopener">Traktir kopi</a>
-      <a class="btn btn-sm" href="https://github.com/frhnkrnwn/swaland/releases" target="_blank" rel="noopener">↓ Unduh</a>
+      <a class="btn btn-sm" href="https://github.com/frhnkrnwn/swaland/releases" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg><span>Unduh</span></a>
       <button class="nav-burger" id="navBurger" type="button" aria-expanded="false" aria-controls="navSheet" aria-label="Buka menu">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -111,7 +111,7 @@
                   </button>
                 </div>
               </div>
-              <p class="hp-lyric" id="heroLyricLine">♪ “Langit berubah jingga perlahan di ujung jalan…”</p>
+              <p class="hp-lyric" id="heroLyricLine"><svg class="inline-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span id="heroLyricText">“Langit berubah jingga perlahan di ujung jalan…”</span></p>
               <div class="hp-prog" aria-hidden="true"><span id="heroProgBar" style="width:36%"></span></div>
             </div>
 
@@ -180,7 +180,9 @@
       <!-- Tab 1: Musik -->
       <div class="wi-panel" id="panel-musik" role="tabpanel" aria-labelledby="tab-musik">
         <div class="music-row">
-          <div class="music-cover" aria-hidden="true">♪</div>
+          <div class="music-cover" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </div>
           <div class="music-info">
             <strong id="mTitle">Lagu Favoritmu</strong>
             <small id="mArtist">Artis Kesayangan · dari pemutar musik PC kamu</small>
@@ -193,9 +195,9 @@
         <div class="wi-bar" aria-hidden="true"><span id="mProg"></span></div>
         <div class="wi-times"><span id="mNow">0:42</span><span id="mDur">3:24</span></div>
         <div class="wi-controls">
-          <button class="wi-btn" id="mPrev" type="button" aria-label="Lagu sebelumnya">⏮</button>
-          <button class="wi-btn wi-btn-primary" id="mPlay" type="button" aria-label="Putar lagu" aria-pressed="false">▶ Putar</button>
-          <button class="wi-btn" id="mNext" type="button" aria-label="Lagu berikutnya">⏭</button>
+          <button class="wi-btn" id="mPrev" type="button" aria-label="Lagu sebelumnya"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg></button>
+          <button class="wi-btn wi-btn-primary" id="mPlay" type="button" aria-label="Putar lagu" aria-pressed="false"><svg id="mPlayIcon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span id="mPlayLabel">Putar</span></button>
+          <button class="wi-btn" id="mNext" type="button" aria-label="Lagu berikutnya"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg></button>
         </div>
       </div>
 
@@ -234,8 +236,8 @@
         </div>
         <div class="wi-bar" aria-hidden="true"><span id="timerBar"></span></div>
         <div class="wi-controls">
-          <button class="wi-btn" id="timerReset" type="button" aria-label="Ulang timer">↺ Reset</button>
-          <button class="wi-btn wi-btn-primary" id="timerToggle" type="button" aria-pressed="false">Mulai hitung</button>
+          <button class="wi-btn" id="timerReset" type="button" aria-label="Ulang timer"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Reset</span></button>
+          <button class="wi-btn wi-btn-primary" id="timerToggle" type="button" aria-pressed="false"><svg id="timerToggleIcon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg><span id="timerToggleLabel">Mulai hitung</span></button>
           <button class="wi-btn" id="timerPreset" type="button" aria-label="Ganti durasi timer">Ganti 5 mnt</button>
         </div>
       </div>
@@ -610,7 +612,7 @@
         </span>
         <h3>Traktir Kopi = Sedekah</h3>
         <p class="charity-copy">Suka dengan aplikasi ini? Traktir biar Swa lebih semangat. Tapi traktirannya nggak buat Swa, langsung jadi sedekah buat yang membutuhkan. Kami nggak ambil sepeser pun.</p>
-        <a class="btn" href="https://kitabisa.com" target="_blank" rel="noopener">☕ Traktir lewat Kitabisa</a>
+        <a class="btn" href="https://kitabisa.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M10 2v3M6 3v2M14 3v2"/></svg><span>Traktir lewat Kitabisa</span></a>
       </aside>
     </div>
 
@@ -622,7 +624,7 @@
       <p class="closing-sub">Pasang sekali, ringan ±54 MB, tanpa akun, dan sudah siap auto-update OTA.</p>
 
       <div class="closing-btns">
-        <a class="btn btn-lg" href="https://github.com/frhnkrnwn/swaland/releases" target="_blank" rel="noopener">↓ Buka Halaman Unduhan (Releases)</a>
+        <a class="btn btn-lg" href="https://github.com/frhnkrnwn/swaland/releases" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg><span>Buka Halaman Unduhan (Releases)</span></a>
         <a class="btn-dark-pill" href="https://github.com/frhnkrnwn/swaland/releases/download/v1.0.4/Swaland-Setup-1.0.4.exe">Installer .exe (±9,7 MB)</a>
         <a class="btn-dark-pill" href="https://github.com/frhnkrnwn/swaland/releases/download/v1.0.4/Swaland-portable.zip">Portable .zip (±10,6 MB)</a>
       </div>
@@ -707,7 +709,7 @@
 <footer class="site-footer">
   <div class="footer-brand">
     <span class="logo-tile"><img src="assets/logo-mark.svg" alt="Logo Swaland" width="36" height="36"></span>
-    <strong>Swa<em>land</em></strong>
+    <strong class="brand-name">Swa<em>land</em></strong>
     <span>oleh Farhan, ditemani Swa</span>
   </div>
   <p class="footer-links">

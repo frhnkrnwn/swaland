@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
   <defs>
     <linearGradient id="swaFur" x1="0.15" y1="0" x2="0.85" y2="1">
       <stop offset="0" stop-color="#FFB84D"/>
@@ -19,7 +19,7 @@
       <stop offset="1" stop-color="#FF9E1B"/>
     </linearGradient>
   </defs>
-  <g transform="translate(12, 19.36)">
+  <g transform="translate(16, 16)">
     <!-- Cat ears peeking top -->
     <path d="M15 8 L20.4 -8.8 Q21.4 -11 23.5 -9.3 L37 8 Z" fill="url(#swaEar)" stroke="#C94700" stroke-width="1" stroke-linejoin="round"/>
     <path d="M19.4 2.4 L22.3 -5.6 L30.5 2.4 Z" fill="#FFDAB3"/>

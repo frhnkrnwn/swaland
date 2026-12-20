@@ -156,16 +156,30 @@ if (typeof document !== "undefined") {
   var heroEq = $("heroPillEq");
   var heroPinned = false;
   var heroCloseTimer = null;
-  var hTrackIdx = 0, hElapsed = 68, hPlaying = true;
+  var hTrackIdx = 0, hElapsed = 68, hPlaying = true, hPage = "0";
+
+  function syncHeroStatus() {
+    if (!heroStatus || !heroIsland) return;
+    var isOpen = heroIsland.getAttribute("data-open") === "true";
+    if (!isOpen) {
+      heroStatus.textContent = "Arahkan kursor / ketuk";
+      return;
+    }
+    if (hPage === "1") {
+      heroStatus.textContent = "Jadwal sholat";
+    } else if (hPage === "2") {
+      heroStatus.textContent = "Status ringan";
+    } else {
+      heroStatus.textContent = hPlaying ? "Sedang diputar" : "Dijeda";
+    }
+  }
 
   function setHeroOpen(open) {
     if (!heroIsland || !heroPanel || !heroToggle) return;
     heroIsland.setAttribute("data-open", String(open));
     heroToggle.setAttribute("aria-expanded", String(open));
     heroPanel.hidden = !open;
-    heroStatus.textContent = open
-      ? (hPlaying ? "Sedang diputar" : "Dijeda · Ketuk untuk tutup")
-      : "Arahkan kursor / ketuk";
+    syncHeroStatus();
   }
 
   function renderHeroMusic() {
@@ -174,7 +188,8 @@ if (typeof document !== "undefined") {
     if ($("heroTrackArtist")) $("heroTrackArtist").textContent = tr.artist;
     if ($("heroProgBar")) $("heroProgBar").style.width = Math.min(100, (hElapsed / tr.dur) * 100) + "%";
     var line = tr.lyrics[Math.floor(hElapsed / 5) % tr.lyrics.length];
-    if ($("heroLyricLine")) $("heroLyricLine").textContent = "♪ " + line;
+    if ($("heroLyricText")) $("heroLyricText").textContent = line;
+    else if ($("heroLyricLine")) $("heroLyricLine").textContent = line;
   }
 
   function setHeroPlaying(on) {
@@ -190,9 +205,7 @@ if (typeof document !== "undefined") {
         : '<path d="M8 5v14l11-7z"/>';
     }
     if (heroEq) heroEq.classList.toggle("paused", !on);
-    if (heroIsland && heroIsland.getAttribute("data-open") === "true") {
-      heroStatus.textContent = on ? "Sedang diputar" : "Dijeda";
-    }
+    syncHeroStatus();
   }
 
   if (heroIsland && heroToggle) {
@@ -255,6 +268,7 @@ if (typeof document !== "undefined") {
     dot.addEventListener("click", function () {
       heroPinned = true;
       var target = dot.getAttribute("data-hpage");
+      hPage = target || "0";
       heroDots.forEach(function (d) {
         var active = d === dot;
         d.classList.toggle("active", active);
@@ -264,6 +278,7 @@ if (typeof document !== "undefined") {
         var p = $("heroPage" + idx);
         if (p) p.hidden = idx !== target;
       });
+      syncHeroStatus();
     });
   });
 
@@ -317,13 +332,19 @@ if (typeof document !== "undefined") {
     if ($("mDur")) $("mDur").textContent = fmtSec(tr.dur);
     if ($("mLyric")) $("mLyric").textContent = tr.lyrics[Math.floor(mElapsed / 5) % tr.lyrics.length];
   }
+  var PLAY_SVG = '<polygon points="6 4 20 12 6 20 6 4"/>';
+  var PAUSE_SVG = '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>';
+
   function setWorkPlaying(on) {
     mPlaying = on;
-    var btn = $("mPlay");
+    var btn = $("mPlay"), ico = $("mPlayIcon"), lbl = $("mPlayLabel");
     if (btn) {
-      btn.textContent = on ? "⏸ Jeda" : "▶ Putar";
       btn.setAttribute("aria-pressed", String(on));
+      btn.setAttribute("aria-label", on ? "Jeda lagu" : "Putar lagu");
     }
+    if (ico) ico.innerHTML = on ? PAUSE_SVG : PLAY_SVG;
+    if (lbl) lbl.textContent = on ? "Jeda" : "Putar";
+    else if (btn) btn.textContent = on ? "Jeda" : "Putar";
     if ($("mWave")) $("mWave").classList.toggle("playing", on);
   }
   if ($("mPlay")) $("mPlay").addEventListener("click", function () { setWorkPlaying(!mPlaying); });
@@ -426,11 +447,12 @@ if (typeof document !== "undefined") {
   function renderTimer() {
     if ($("timerFace")) $("timerFace").textContent = fmtSec(timerLeft);
     if ($("timerBar")) $("timerBar").style.width = ((timerTotal - timerLeft) / timerTotal * 100) + "%";
-    var btn = $("timerToggle");
-    if (btn) {
-      btn.textContent = timerOn ? "⏸ Jeda" : (timerLeft < timerTotal && timerLeft > 0 ? "▶ Lanjut" : "Mulai hitung");
-      btn.setAttribute("aria-pressed", String(timerOn));
-    }
+    var btn = $("timerToggle"), ico = $("timerToggleIcon"), lbl = $("timerToggleLabel");
+    var text = timerOn ? "Jeda" : (timerLeft < timerTotal && timerLeft > 0 ? "Lanjut" : "Mulai hitung");
+    if (ico) ico.innerHTML = timerOn ? PAUSE_SVG : PLAY_SVG;
+    if (lbl) lbl.textContent = text;
+    else if (btn) btn.textContent = text;
+    if (btn) btn.setAttribute("aria-pressed", String(timerOn));
   }
   if ($("timerToggle")) {
     $("timerToggle").addEventListener("click", function () {
